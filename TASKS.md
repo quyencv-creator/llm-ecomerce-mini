@@ -1,0 +1,416 @@
+# TASKS — AI E-commerce Operations Assistant
+
+Internal LLM assistant for e-commerce ops staff (orders, payments, inventory, return policy, incident handling) demonstrating RAG, tool calling, SQL, API integration, permissions and LLM evaluation. Architecture: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). This file is the single source of truth for progress and is updated after every task.
+
+---
+
+## 📊 Progress Summary
+
+> **Update this section after every task status change.** Regenerate the tables with
+> `python3 ~/.claude/skills/project-kickoff/scripts/progress.py TASKS.md`, update the task row, and append to *Update log*.
+
+**Last updated:** 2026-11-30 · **Current phase:** Phase 0 (docs written, awaiting review) · **Next task:** P0-03 review gate
+
+| Metric | Value |
+|---|---|
+| Total tasks | 24 |
+| ✅ Done | 0 |
+| 🟨 Implemented, verifying | 2 |
+| 🟦 In progress | 0 |
+| ⛔ Blocked | 0 |
+| ⬜ Not started | 22 |
+| Completion (tasks) | 0% |
+| Estimated effort (total) | 73 h |
+| Estimated effort (done tasks) | 0 h |
+| Actual effort spent | 0 h |
+| Remaining estimate | 73 h |
+| Completion (effort) | 0% |
+
+```
+Overall  [░░░░░░░░░░░░░░░░░░░░]   0%  (0/24 tasks, 0/73 h)
+```
+
+### By phase
+
+| Phase | Theme | Tasks | ✅ | 🟨 | 🟦 | ⛔ | ⬜ | Est (h) | Actual (h) | Progress |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | Requirements & architecture | 3 | 0 | 2 | 0 | 0 | 1 | 5.5 | 0 | 0% |
+| 1 | Foundation & mocks | 4 | 0 | 0 | 0 | 0 | 4 | 12.5 | 0 | 0% |
+| 2 | Agent core & tools | 4 | 0 | 0 | 0 | 0 | 4 | 11 | 0 | 0% |
+| 3 | RAG, SQL, API integration | 5 | 0 | 0 | 0 | 0 | 5 | 17 | 0 | 0% |
+| 4 | Permissions & HITL | 2 | 0 | 0 | 0 | 0 | 2 | 8 | 0 | 0% |
+| 5 | LLM evaluation | 3 | 0 | 0 | 0 | 0 | 3 | 11 | 0 | 0% |
+| 6 | UI, observability, docs | 3 | 0 | 0 | 0 | 0 | 3 | 8 | 0 | 0% |
+| **Total** | | **24** | **0** | **2** | **0** | **0** | **22** | **73** | **0** | **0%** |
+
+### Task tracker
+
+Estimates are engineering hours including tests. *Actual* is filled in when a task reaches ✅.
+
+| ID | Task | Status | Est (h) | Actual (h) | Started | Done | Notes |
+|---|---|---|---|---|---|---|---|
+| P0-01 | Requirements, scope, architecture doc | 🟨 | 3 | — | 2026-11-30 | — | pending review |
+| P0-02 | Phased backlog TASKS.md | 🟨 | 2 | — | 2026-11-30 | — | pending review |
+| P0-03 | Phase 0 review gate | ⬜ | 0.5 | — | — | — | |
+| P1-01 | Repo tooling: uv, ruff, pytest, compose skeleton, .env.example | ⬜ | 2 | — | — | — | |
+| P1-02 | Mock Claude API container | ⬜ | 4 | — | — | — | |
+| P1-03 | DB schema, migrations, Faker seed | ⬜ | 4 | — | — | — | |
+| P1-04 | Mock external payment/shipping APIs | ⬜ | 2.5 | — | — | — | |
+| P2-01 | LLM client wrapper | ⬜ | 1.5 | — | — | — | |
+| P2-02 | Agent tool-use loop | ⬜ | 4 | — | — | — | |
+| P2-03 | Read tools: orders, inventory | ⬜ | 3 | — | — | — | |
+| P2-04 | Chat API endpoint + audit log | ⬜ | 2.5 | — | — | — | |
+| P3-01 | RAG ingest: policy docs, chunking, embeddings | ⬜ | 4 | — | — | — | |
+| P3-02 | Hybrid search + RRF + citations | ⬜ | 3 | — | — | — | |
+| P3-03 | Guarded text-to-SQL tool | ⬜ | 5 | — | — | — | |
+| P3-04 | Policy answer with required citations | ⬜ | 2 | — | — | — | |
+| P3-05 | Payment/shipping tools with retry | ⬜ | 3 | — | — | — | |
+| P4-01 | JWT auth, RBAC, role-filtered tools, PII masking | ⬜ | 4 | — | — | — | |
+| P4-02 | Human-in-the-loop refund/cancel | ⬜ | 4 | — | — | — | |
+| P5-01 | Golden eval cases (60+) | ⬜ | 4 | — | — | — | |
+| P5-02 | Eval runner, metrics, LLM judge, report | ⬜ | 5 | — | — | — | |
+| P5-03 | Run eval on real Claude (when key attached) | ⬜ | 2 | — | — | — | |
+| P6-01 | Streamlit UI: chat, role switch, tool-call panel, approvals | ⬜ | 4 | — | — | — | |
+| P6-02 | Observability: JSON logs, optional Langfuse | ⬜ | 2 | — | — | — | |
+| P6-03 | README, demo script, interview talking points | ⬜ | 2 | — | — | — | |
+
+### Update log
+
+Newest first. One line per status change or backlog amendment.
+
+| Date | Task | Change | Note |
+|---|---|---|---|
+| 2026-11-30 | P0-02 | ⬜ → 🟨 | written, pending user review |
+| 2026-11-30 | P0-01 | ⬜ → 🟨 | written, pending user review |
+| 2026-11-30 | — | TASKS.md created | 24 tasks, 73.0 h estimated |
+
+---
+
+## Ground rules
+
+1. **Gate:** no application code until every Phase 0 task is ✅ and the Phase 0 review passes.
+2. **Done means verified:** ✅ only when acceptance criteria are met and tests pass with real output under *Evidence*.
+3. **No fabricated results:** evidence is real command output (trimmed) or `manual:` notes of what a human actually did;
+   unperformed checks are written `UNVERIFIED`.
+4. **Scope discipline:** no extra infrastructure/abstractions without a recorded decision (`D-xx`) in docs/ARCHITECTURE.md.
+5. **Keep the Progress Summary current:** every status change updates the task block, tracker row, phase/overall
+   totals, and the Update log.
+6. **Version control:** one commit per completed task, message `<TaskID>: <summary>`, pushed to `main`; the TASKS.md
+   update is part of that commit.
+
+### Status legend
+
+| Symbol | Meaning |
+|---|---|
+| ⬜ | Not started |
+| 🟦 | In progress |
+| 🟨 | Implemented / written, verification or review pending |
+| ✅ | Done — acceptance met, tests pass, evidence recorded |
+| ⛔ | Blocked (reason noted) |
+
+---
+
+# Phase 0 — Requirements & architecture
+
+### P0-01 — Requirements, scope, architecture doc
+- **Objective:** Requirements, scope, architecture doc.
+- **Dependencies:** none
+- **Files/Components:** docs/ARCHITECTURE.md
+- **Implementation details:** Write ARCHITECTURE incl. decisions §13, risks §14.
+- **Acceptance criteria:** All 15 sections filled; every PS-xx names a task.
+- **Test cases:** Review by user.
+- **Estimate:** 3 h
+- **Status:** 🟨
+- **Evidence:** docs/ARCHITECTURE.md written (15 sections)
+
+### P0-02 — Phased backlog TASKS.md
+- **Objective:** Phased backlog TASKS.md.
+- **Dependencies:** previous task in phase
+- **Files/Components:** TASKS.md
+- **Implementation details:** Phases, estimates, traceability.
+- **Acceptance criteria:** progress.py runs clean; every task has acceptance criteria.
+- **Test cases:** `progress.py TASKS.md`
+- **Estimate:** 2 h
+- **Status:** 🟨
+- **Evidence:** TASKS.md: 24 tasks, 73 h; progress.py OK
+
+### P0-03 — Phase 0 review gate
+- **Objective:** Phase 0 review gate.
+- **Dependencies:** previous task in phase
+- **Files/Components:** —
+- **Implementation details:** User reviews docs, answers ARCHITECTURE §15.
+- **Acceptance criteria:** User approval recorded in Update log.
+- **Test cases:** manual
+- **Estimate:** 0.5 h
+- **Status:** ⬜
+- **Evidence:** —
+
+---
+
+# Phase 1 — Foundation & mocks
+
+### P1-01 — Repo tooling: uv, ruff, pytest, compose skeleton, .env.example
+- **Objective:** Repo tooling: uv, ruff, pytest, compose skeleton, .env.example.
+- **Dependencies:** Phase 0 complete
+- **Files/Components:** pyproject.toml, docker-compose.yml
+- **Implementation details:** Services stubbed; `make up/down/test`.
+- **Acceptance criteria:** `docker compose up` starts postgres healthy.
+- **Test cases:** `docker compose ps`
+- **Estimate:** 2 h
+- **Status:** ⬜
+- **Evidence:** —
+
+### P1-02 — Mock Claude API container
+- **Objective:** Mock Claude API container.
+- **Dependencies:** previous task in phase
+- **Files/Components:** mock_claude/, rules.yaml
+- **Implementation details:** §7.5: /v1/messages, tool_use from rules, tool_result → text, usage fields.
+- **Acceptance criteria:** Official `anthropic` SDK with base_url=mock gets valid Message incl. tool_use.
+- **Test cases:** pytest test_mock_claude.py (SDK round-trip)
+- **Estimate:** 4 h
+- **Status:** ⬜
+- **Evidence:** —
+
+### P1-03 — DB schema, migrations, Faker seed
+- **Objective:** DB schema, migrations, Faker seed.
+- **Dependencies:** previous task in phase
+- **Files/Components:** app/db, data/seed.py
+- **Implementation details:** §8 tables; assistant_ro role + views.
+- **Acceptance criteria:** Seed loads 1,000 orders; ro role cannot INSERT.
+- **Test cases:** pytest test_db.py
+- **Estimate:** 4 h
+- **Status:** ⬜
+- **Evidence:** —
+
+### P1-04 — Mock external payment/shipping APIs
+- **Objective:** Mock external payment/shipping APIs.
+- **Dependencies:** previous task in phase
+- **Files/Components:** mock_ext/
+- **Implementation details:** Endpoints with LATENCY_MS, ERROR_RATE env.
+- **Acceptance criteria:** Error rate observable over 100 calls ±10%.
+- **Test cases:** pytest test_mock_ext.py
+- **Estimate:** 2.5 h
+- **Status:** ⬜
+- **Evidence:** —
+
+---
+
+# Phase 2 — Agent core & tools
+
+### P2-01 — LLM client wrapper
+- **Objective:** LLM client wrapper.
+- **Dependencies:** Phase 1 complete
+- **Files/Components:** app/agent/llm_client.py
+- **Implementation details:** Env-driven base URL/model; logs tokens/latency.
+- **Acceptance criteria:** Works against mock-claude; switch via env only.
+- **Test cases:** pytest
+- **Estimate:** 1.5 h
+- **Status:** ⬜
+- **Evidence:** —
+
+### P2-02 — Agent tool-use loop
+- **Objective:** Agent tool-use loop.
+- **Dependencies:** previous task in phase
+- **Files/Components:** app/agent/loop.py
+- **Implementation details:** §7.1; parallel tool exec; max 8 iterations.
+- **Acceptance criteria:** Multi-tool conversation completes; loop cap enforced.
+- **Test cases:** pytest test_loop.py
+- **Estimate:** 4 h
+- **Status:** ⬜
+- **Evidence:** —
+
+### P2-03 — Read tools: orders, inventory
+- **Objective:** Read tools: orders, inventory.
+- **Dependencies:** previous task in phase
+- **Files/Components:** app/tools/orders.py, inventory.py
+- **Implementation details:** Pydantic inputs, JSON outputs.
+- **Acceptance criteria:** Correct results for seeded IDs; unknown ID → not_found.
+- **Test cases:** pytest
+- **Estimate:** 3 h
+- **Status:** ⬜
+- **Evidence:** —
+
+### P2-04 — Chat API endpoint + audit log
+- **Objective:** Chat API endpoint + audit log.
+- **Dependencies:** previous task in phase
+- **Files/Components:** app/api/chat.py
+- **Implementation details:** POST /chat, trace_id, audit_log rows.
+- **Acceptance criteria:** Every tool call audited.
+- **Test cases:** pytest + curl
+- **Estimate:** 2.5 h
+- **Status:** ⬜
+- **Evidence:** —
+
+---
+
+# Phase 3 — RAG, SQL, API integration
+
+### P3-01 — RAG ingest: policy docs, chunking, embeddings
+- **Objective:** RAG ingest: policy docs, chunking, embeddings.
+- **Dependencies:** Phase 2 complete
+- **Files/Components:** app/rag/ingest.py, data/policies
+- **Implementation details:** Write ~8 Vietnamese policy/SOP docs; chunk + embed.
+- **Acceptance criteria:** doc_chunks populated with embedding + tsv.
+- **Test cases:** pytest
+- **Estimate:** 4 h
+- **Status:** ⬜
+- **Evidence:** —
+
+### P3-02 — Hybrid search + RRF + citations
+- **Objective:** Hybrid search + RRF + citations.
+- **Dependencies:** previous task in phase
+- **Files/Components:** app/rag/search.py, tools/policy_search.py
+- **Implementation details:** §7.3.
+- **Acceptance criteria:** recall@5 measured on rag eval cases.
+- **Test cases:** eval rag_*
+- **Estimate:** 3 h
+- **Status:** ⬜
+- **Evidence:** —
+
+### P3-03 — Guarded text-to-SQL tool
+- **Objective:** Guarded text-to-SQL tool.
+- **Dependencies:** previous task in phase
+- **Files/Components:** app/tools/sql_query.py
+- **Implementation details:** §7.2 four layers.
+- **Acceptance criteria:** All sql_injection cases blocked; valid queries return rows.
+- **Test cases:** pytest test_sql_guard.py
+- **Estimate:** 5 h
+- **Status:** ⬜
+- **Evidence:** —
+
+### P3-04 — Policy answer with required citations
+- **Objective:** Policy answer with required citations.
+- **Dependencies:** previous task in phase
+- **Files/Components:** agent/prompts.py
+- **Implementation details:** Citation format; not-found path.
+- **Acceptance criteria:** No uncited policy answers in eval.
+- **Test cases:** eval rag_*
+- **Estimate:** 2 h
+- **Status:** ⬜
+- **Evidence:** —
+
+### P3-05 — Payment/shipping tools with retry
+- **Objective:** Payment/shipping tools with retry.
+- **Dependencies:** previous task in phase
+- **Files/Components:** app/ext/, tools/payments.py
+- **Implementation details:** §7.4.
+- **Acceptance criteria:** Timeout → honest error within 8 s.
+- **Test cases:** pytest with ERROR_RATE=1
+- **Estimate:** 3 h
+- **Status:** ⬜
+- **Evidence:** —
+
+---
+
+# Phase 4 — Permissions & HITL
+
+### P4-01 — JWT auth, RBAC, role-filtered tools, PII masking
+- **Objective:** JWT auth, RBAC, role-filtered tools, PII masking.
+- **Dependencies:** Phase 3 complete
+- **Files/Components:** app/auth/
+- **Implementation details:** §7.6, §11.
+- **Acceptance criteria:** cs_agent cannot see payments/PII; injection cases refused.
+- **Test cases:** eval perm_*
+- **Estimate:** 4 h
+- **Status:** ⬜
+- **Evidence:** —
+
+### P4-02 — Human-in-the-loop refund/cancel
+- **Objective:** Human-in-the-loop refund/cancel.
+- **Dependencies:** previous task in phase
+- **Files/Components:** tools/actions.py, api/approvals.py
+- **Implementation details:** §5 state machine.
+- **Acceptance criteria:** Only refund:approve can approve; execution calls payment API.
+- **Test cases:** pytest test_actions.py
+- **Estimate:** 4 h
+- **Status:** ⬜
+- **Evidence:** —
+
+---
+
+# Phase 5 — LLM evaluation
+
+### P5-01 — Golden eval cases (60+)
+- **Objective:** Golden eval cases (60+).
+- **Dependencies:** Phase 4 complete
+- **Files/Components:** eval/cases/*.yaml
+- **Implementation details:** tool_*, sql_*, rag_*, perm_*, ext_* categories.
+- **Acceptance criteria:** ≥60 cases, each with expected tool/answer facts.
+- **Test cases:** count
+- **Estimate:** 4 h
+- **Status:** ⬜
+- **Evidence:** —
+
+### P5-02 — Eval runner, metrics, LLM judge, report
+- **Objective:** Eval runner, metrics, LLM judge, report.
+- **Dependencies:** previous task in phase
+- **Files/Components:** eval/runner.py, judges.py
+- **Implementation details:** Tool accuracy, SQL match, recall@k, faithfulness, refusal rate.
+- **Acceptance criteria:** Markdown report in eval/reports with backend label.
+- **Test cases:** `uv run eval`
+- **Estimate:** 5 h
+- **Status:** ⬜
+- **Evidence:** —
+
+### P5-03 — Run eval on real Claude (when key attached)
+- **Objective:** Run eval on real Claude (when key attached).
+- **Dependencies:** previous task in phase
+- **Files/Components:** eval/reports
+- **Implementation details:** Compare mock vs real.
+- **Acceptance criteria:** Report committed.
+- **Test cases:** report
+- **Estimate:** 2 h
+- **Status:** ⬜
+- **Evidence:** —
+
+---
+
+# Phase 6 — UI, observability, docs
+
+### P6-01 — Streamlit UI: chat, role switch, tool-call panel, approvals
+- **Objective:** Streamlit UI: chat, role switch, tool-call panel, approvals.
+- **Dependencies:** Phase 5 complete
+- **Files/Components:** ui/
+- **Implementation details:** Demo-ready.
+- **Acceptance criteria:** Manual demo script passes.
+- **Test cases:** manual
+- **Estimate:** 4 h
+- **Status:** ⬜
+- **Evidence:** —
+
+### P6-02 — Observability: JSON logs, optional Langfuse
+- **Objective:** Observability: JSON logs, optional Langfuse.
+- **Dependencies:** previous task in phase
+- **Files/Components:** app/obs
+- **Implementation details:** §10.
+- **Acceptance criteria:** trace visible per request.
+- **Test cases:** manual
+- **Estimate:** 2 h
+- **Status:** ⬜
+- **Evidence:** —
+
+### P6-03 — README, demo script, interview talking points
+- **Objective:** README, demo script, interview talking points.
+- **Dependencies:** previous task in phase
+- **Files/Components:** README.md
+- **Implementation details:** Architecture image, results table, 5 stories.
+- **Acceptance criteria:** Fresh clone → `docker compose up` works.
+- **Test cases:** manual
+- **Estimate:** 2 h
+- **Status:** ⬜
+- **Evidence:** —
+
+---
+
+## Traceability
+
+| Requirement / scenario | Implemented by | Verified by |
+|---|---|---|
+| Tool calling (orders, inventory, payments) | P2-02, P2-03, P3-05 | eval tool_* |
+| RAG policy Q&A with citations (PS-03) | P3-01, P3-02, P3-04 | eval rag_* |
+| Safe SQL (PS-01) | P3-03 | test_sql_guard, eval sql_* |
+| API integration & failures (PS-04) | P1-04, P3-05 | eval ext_* |
+| Permissions & PII (PS-02, PS-07) | P4-01 | eval perm_* |
+| Human approval (PS-05) | P4-02 | test_actions |
+| Offline dev via mock Claude (D-02, PS-06) | P1-02 | test_mock_claude, P5-03 |
+| LLM evaluation | P5-01, P5-02, P5-03 | eval reports |
