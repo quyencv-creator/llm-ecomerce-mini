@@ -14,20 +14,20 @@ Internal LLM assistant for e-commerce ops staff (orders, payments, inventory, re
 | Metric | Value |
 |---|---|
 | Total tasks | 24 |
-| ✅ Done | 21 |
+| ✅ Done | 22 |
 | 🟨 Implemented, verifying | 0 |
 | 🟦 In progress | 0 |
 | ⛔ Blocked | 1 |
-| ⬜ Not started | 2 |
-| Completion (tasks) | 88% |
+| ⬜ Not started | 1 |
+| Completion (tasks) | 92% |
 | Estimated effort (total) | 73 h |
-| Estimated effort (done tasks) | 65 h |
+| Estimated effort (done tasks) | 69 h |
 | Actual effort spent | 0 h |
-| Remaining estimate | 8 h |
-| Completion (effort) | 89% |
+| Remaining estimate | 4 h |
+| Completion (effort) | 95% |
 
 ```
-Overall  [██████████████████░░]  89%  (21/24 tasks, 65/73 h)
+Overall  [███████████████████░]  95%  (22/24 tasks, 69/73 h)
 ```
 
 ### By phase
@@ -40,8 +40,8 @@ Overall  [██████████████████░░]  89%  (2
 | 3 | RAG, SQL, API integration | 5 | 5 | 0 | 0 | 0 | 0 | 17 | 0 | 100% |
 | 4 | Permissions & HITL | 2 | 2 | 0 | 0 | 0 | 0 | 8 | 0 | 100% |
 | 5 | LLM evaluation | 3 | 2 | 0 | 0 | 1 | 0 | 11 | 0 | 82% |
-| 6 | UI, observability, docs | 3 | 1 | 0 | 0 | 0 | 2 | 8 | 0 | 25% |
-| **Total** | | **24** | **21** | **0** | **0** | **1** | **2** | **73** | **0** | **89%** |
+| 6 | UI, observability, docs | 3 | 2 | 0 | 0 | 0 | 1 | 8 | 0 | 75% |
+| **Total** | | **24** | **22** | **0** | **0** | **1** | **1** | **73** | **0** | **95%** |
 
 ### Task tracker
 
@@ -70,7 +70,7 @@ Estimates are engineering hours including tests. *Actual* is filled in when a ta
 | P5-01 | Golden eval cases (60+) | ✅ | 4 | — | 2026-11-30 | 2026-11-30 |  |
 | P5-02 | Eval runner, metrics, LLM judge, report | ✅ | 5 | — | 2026-11-30 | 2026-11-30 | judge (Haiku) wired, runs only on real backend |
 | P5-03 | Run eval on real Claude (when key attached) | ⛔ | 2 | — | 2026-11-30 | — | needs real key: set LLM_BASE_URL=https://api.anthropic.com + LLM_API_KEY in .env, then: uv run python -m eval.runner --judge |
-| P6-01 | Streamlit UI: chat, role switch, tool-call panel, approvals | ⬜ | 4 | — | — | — | |
+| P6-01 | Streamlit UI: chat, role switch, tool-call panel, approvals | ✅ | 4 | — | 2026-11-30 | 2026-11-30 | UI tests skip when no api container is up |
 | P6-02 | Observability: JSON logs, optional Langfuse | ✅ | 2 | — | 2026-11-30 | 2026-11-30 | Langfuse skipped (optional): JSON logs + audit-backed traces cover the demo |
 | P6-03 | README, demo script, interview talking points | ⬜ | 2 | — | — | — | |
 
@@ -80,6 +80,7 @@ Newest first. One line per status change or backlog amendment.
 
 | Date | Task | Change | Note |
 |---|---|---|---|
+| 2026-11-30 | P6-01 | ⬜ → ✅ | Streamlit UI + containers |
 | 2026-11-30 | P6-02 | ⬜ → ✅ | JSON logs + traces |
 | 2026-11-30 | P5-03 | ⬜ → ⛔ | blocked: no Claude API key yet |
 | 2026-11-30 | P5-02 | ⬜ → ✅ | eval runner + report |
@@ -397,8 +398,8 @@ Newest first. One line per status change or backlog amendment.
 - **Acceptance criteria:** Manual demo script passes.
 - **Test cases:** manual
 - **Estimate:** 4 h
-- **Status:** ⬜
-- **Evidence:** —
+- **Status:** ✅
+- **Evidence:** ui/streamlit_app.py: role login, chat w/ history, tool-call panel (input/output/latency/allowed), citation badges, trace id, approvals tab (approve/reject) for approvers. Dockerised api+ui; fresh isolated stack (`docker compose -p ecomfresh up --wait`): all 5 services healthy, bootstrap seeded 1000 orders + ingested 30 chunks. tests/test_ui.py (Streamlit AppTest vs container API): 3 passed — CS chat → get_order + tool panel; CS payment question → no get_payment_status; CS proposes refund → finance approval tab → "#id → EXECUTED"
 
 ### P6-02 — Observability: JSON logs, optional Langfuse
 - **Objective:** Observability: JSON logs, optional Langfuse.
