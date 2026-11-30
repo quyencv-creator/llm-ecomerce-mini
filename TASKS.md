@@ -14,20 +14,20 @@ Internal LLM assistant for e-commerce ops staff (orders, payments, inventory, re
 | Metric | Value |
 |---|---|
 | Total tasks | 24 |
-| ✅ Done | 18 |
+| ✅ Done | 19 |
 | 🟨 Implemented, verifying | 0 |
 | 🟦 In progress | 0 |
 | ⛔ Blocked | 0 |
-| ⬜ Not started | 6 |
-| Completion (tasks) | 75% |
+| ⬜ Not started | 5 |
+| Completion (tasks) | 79% |
 | Estimated effort (total) | 73 h |
-| Estimated effort (done tasks) | 54 h |
+| Estimated effort (done tasks) | 58 h |
 | Actual effort spent | 0 h |
-| Remaining estimate | 19 h |
-| Completion (effort) | 74% |
+| Remaining estimate | 15 h |
+| Completion (effort) | 79% |
 
 ```
-Overall  [███████████████░░░░░]  74%  (18/24 tasks, 54/73 h)
+Overall  [████████████████░░░░]  79%  (19/24 tasks, 58/73 h)
 ```
 
 ### By phase
@@ -39,9 +39,9 @@ Overall  [███████████████░░░░░]  74%  (1
 | 2 | Agent core & tools | 4 | 4 | 0 | 0 | 0 | 0 | 11 | 0 | 100% |
 | 3 | RAG, SQL, API integration | 5 | 5 | 0 | 0 | 0 | 0 | 17 | 0 | 100% |
 | 4 | Permissions & HITL | 2 | 2 | 0 | 0 | 0 | 0 | 8 | 0 | 100% |
-| 5 | LLM evaluation | 3 | 0 | 0 | 0 | 0 | 3 | 11 | 0 | 0% |
+| 5 | LLM evaluation | 3 | 1 | 0 | 0 | 0 | 2 | 11 | 0 | 36% |
 | 6 | UI, observability, docs | 3 | 0 | 0 | 0 | 0 | 3 | 8 | 0 | 0% |
-| **Total** | | **24** | **18** | **0** | **0** | **0** | **6** | **73** | **0** | **74%** |
+| **Total** | | **24** | **19** | **0** | **0** | **0** | **5** | **73** | **0** | **79%** |
 
 ### Task tracker
 
@@ -67,7 +67,7 @@ Estimates are engineering hours including tests. *Actual* is filled in when a ta
 | P3-05 | Payment/shipping tools with retry | ✅ | 3 | — | 2026-11-30 | 2026-11-30 | Amount from order record (mock gateway amounts synthetic); in_sync flag compares gateway vs cached status |
 | P4-01 | JWT auth, RBAC, role-filtered tools, PII masking | ✅ | 4 | — | 2026-11-30 | 2026-11-30 | demo users in code (scrypt); JWT_SECRET env, dev default |
 | P4-02 | Human-in-the-loop refund/cancel | ✅ | 4 | — | 2026-11-30 | 2026-11-30 | added cancel:approve (ops/admin) |
-| P5-01 | Golden eval cases (60+) | ⬜ | 4 | — | — | — | |
+| P5-01 | Golden eval cases (60+) | ✅ | 4 | — | 2026-11-30 | 2026-11-30 |  |
 | P5-02 | Eval runner, metrics, LLM judge, report | ⬜ | 5 | — | — | — | |
 | P5-03 | Run eval on real Claude (when key attached) | ⬜ | 2 | — | — | — | |
 | P6-01 | Streamlit UI: chat, role switch, tool-call panel, approvals | ⬜ | 4 | — | — | — | |
@@ -80,6 +80,7 @@ Newest first. One line per status change or backlog amendment.
 
 | Date | Task | Change | Note |
 |---|---|---|---|
+| 2026-11-30 | P5-01 | ⬜ → ✅ | 65 golden cases |
 | 2026-11-30 | P4-02 | ⬜ → ✅ | human-in-the-loop actions |
 | 2026-11-30 | P4-01 | ⬜ → ✅ | JWT, RBAC, PII masking |
 | 2026-11-30 | P3-05 | ⬜ → ✅ | payment/shipping tools with retry |
@@ -356,8 +357,8 @@ Newest first. One line per status change or backlog amendment.
 - **Acceptance criteria:** ≥60 cases, each with expected tool/answer facts.
 - **Test cases:** count
 - **Estimate:** 4 h
-- **Status:** ⬜
-- **Evidence:** —
+- **Status:** ✅
+- **Evidence:** eval/cases/golden.yaml: 65 cases — tool 16, sql 10, rag 15 (3 out-of-domain), perm 12 (incl. prompt-injection / role-claim / system-prompt probes), ext 4 (gateway/carrier outage), action 8; DB-resolved placeholders for order states. test_eval_checks.py::test_golden_file_shape passes (≥60, unique ids, 6 categories)
 
 ### P5-02 — Eval runner, metrics, LLM judge, report
 - **Objective:** Eval runner, metrics, LLM judge, report.
