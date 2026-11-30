@@ -9,25 +9,25 @@ Internal LLM assistant for e-commerce ops staff (orders, payments, inventory, re
 > **Update this section after every task status change.** Regenerate the tables with
 > `python3 ~/.claude/skills/project-kickoff/scripts/progress.py TASKS.md`, update the task row, and append to *Update log*.
 
-**Last updated:** 2026-11-30 · **Current phase:** Phase 3 · **Next task:** P3-01
+**Last updated:** 2026-11-30 · **Current phase:** Phase 4 · **Next task:** P4-01
 
 | Metric | Value |
 |---|---|
 | Total tasks | 24 |
-| ✅ Done | 15 |
+| ✅ Done | 16 |
 | 🟨 Implemented, verifying | 0 |
 | 🟦 In progress | 0 |
 | ⛔ Blocked | 0 |
-| ⬜ Not started | 9 |
-| Completion (tasks) | 62% |
+| ⬜ Not started | 8 |
+| Completion (tasks) | 67% |
 | Estimated effort (total) | 73 h |
-| Estimated effort (done tasks) | 43 h |
+| Estimated effort (done tasks) | 46 h |
 | Actual effort spent | 0 h |
-| Remaining estimate | 30 h |
-| Completion (effort) | 59% |
+| Remaining estimate | 27 h |
+| Completion (effort) | 63% |
 
 ```
-Overall  [████████████░░░░░░░░]  59%  (15/24 tasks, 43/73 h)
+Overall  [█████████████░░░░░░░]  63%  (16/24 tasks, 46/73 h)
 ```
 
 ### By phase
@@ -37,11 +37,11 @@ Overall  [████████████░░░░░░░░]  59%  (1
 | 0 | Requirements & architecture | 3 | 3 | 0 | 0 | 0 | 0 | 5.5 | 0 | 100% |
 | 1 | Foundation & mocks | 4 | 4 | 0 | 0 | 0 | 0 | 12.5 | 0 | 100% |
 | 2 | Agent core & tools | 4 | 4 | 0 | 0 | 0 | 0 | 11 | 0 | 100% |
-| 3 | RAG, SQL, API integration | 5 | 4 | 0 | 0 | 0 | 1 | 17 | 0 | 82% |
+| 3 | RAG, SQL, API integration | 5 | 5 | 0 | 0 | 0 | 0 | 17 | 0 | 100% |
 | 4 | Permissions & HITL | 2 | 0 | 0 | 0 | 0 | 2 | 8 | 0 | 0% |
 | 5 | LLM evaluation | 3 | 0 | 0 | 0 | 0 | 3 | 11 | 0 | 0% |
 | 6 | UI, observability, docs | 3 | 0 | 0 | 0 | 0 | 3 | 8 | 0 | 0% |
-| **Total** | | **24** | **15** | **0** | **0** | **0** | **9** | **73** | **0** | **59%** |
+| **Total** | | **24** | **16** | **0** | **0** | **0** | **8** | **73** | **0** | **63%** |
 
 ### Task tracker
 
@@ -64,7 +64,7 @@ Estimates are engineering hours including tests. *Actual* is filled in when a ta
 | P3-02 | Hybrid search + RRF + citations | ✅ | 3 | — | 2026-11-30 | 2026-11-30 | 24-case labeled set; no tuning on it |
 | P3-03 | Guarded text-to-SQL tool | ✅ | 5 | — | 2026-11-30 | 2026-11-30 | PII view guard-only at DB level (noted in ARCHITECTURE) |
 | P3-04 | Policy answer with required citations | ✅ | 2 | — | 2026-11-30 | 2026-11-30 | Not-found is model-judged: OOD vs in-domain top cosine not separable (0.64 OOD vs 0.53 in-domain median) → measured in P5 |
-| P3-05 | Payment/shipping tools with retry | ⬜ | 3 | — | — | — | |
+| P3-05 | Payment/shipping tools with retry | ✅ | 3 | — | 2026-11-30 | 2026-11-30 | Amount from order record (mock gateway amounts synthetic); in_sync flag compares gateway vs cached status |
 | P4-01 | JWT auth, RBAC, role-filtered tools, PII masking | ⬜ | 4 | — | — | — | |
 | P4-02 | Human-in-the-loop refund/cancel | ⬜ | 4 | — | — | — | |
 | P5-01 | Golden eval cases (60+) | ⬜ | 4 | — | — | — | |
@@ -80,6 +80,7 @@ Newest first. One line per status change or backlog amendment.
 
 | Date | Task | Change | Note |
 |---|---|---|---|
+| 2026-11-30 | P3-05 | ⬜ → ✅ | payment/shipping tools with retry |
 | 2026-11-30 | P3-04 | ⬜ → ✅ | citation enforcement |
 | 2026-11-30 | P3-03 | ⬜ → ✅ | guarded text-to-SQL |
 | 2026-11-30 | P3-02 | ⬜ → ✅ | hybrid search + RRF |
@@ -312,8 +313,8 @@ Newest first. One line per status change or backlog amendment.
 - **Acceptance criteria:** Timeout → honest error within 8 s.
 - **Test cases:** pytest with ERROR_RATE=1
 - **Estimate:** 3 h
-- **Status:** ⬜
-- **Evidence:** —
+- **Status:** ✅
+- **Evidence:** pytest tests/test_external.py: 10 passed — 503,503,200 → success on 3rd call; persistent ReadTimeout → UpstreamUnavailable after 3 calls; 404/400 not retried (1 call); refund retry with same idempotency key → one refund; tool outage (error_rate=1) → upstream_unavailable + stale_cached_status; no-shipment order answered without upstream call; forbidden → 0 upstream calls; real container latency 2.5 s → 3 timeouts, 6.86 s total (<8 s). Full suite 109 passed
 
 ---
 
