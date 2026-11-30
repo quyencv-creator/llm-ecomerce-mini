@@ -41,3 +41,23 @@ def db_available() -> bool:
 def need_db(db_available):
     if not db_available:
         pytest.skip("postgres not running (make up && make seed)")
+
+
+@pytest.fixture
+async def db_pool(need_db):
+    from app.db.pool import make_pool
+
+    pool = make_pool(max_size=3)
+    await pool.open()
+    yield pool
+    await pool.close()
+
+
+@pytest.fixture
+def tool_ctx(db_pool):
+    from app.tools.base import ToolContext
+
+    def make(*perms: str, role: str = "ops"):
+        return ToolContext("tester", role, frozenset(perms or ("order:read", "inventory:read")), "t-test",
+                           {"db": db_pool})
+    return make

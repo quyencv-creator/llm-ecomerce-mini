@@ -14,20 +14,20 @@ Internal LLM assistant for e-commerce ops staff (orders, payments, inventory, re
 | Metric | Value |
 |---|---|
 | Total tasks | 24 |
-| ✅ Done | 9 |
+| ✅ Done | 10 |
 | 🟨 Implemented, verifying | 0 |
 | 🟦 In progress | 0 |
 | ⛔ Blocked | 0 |
-| ⬜ Not started | 15 |
-| Completion (tasks) | 38% |
+| ⬜ Not started | 14 |
+| Completion (tasks) | 42% |
 | Estimated effort (total) | 73 h |
-| Estimated effort (done tasks) | 23.5 h |
+| Estimated effort (done tasks) | 26.5 h |
 | Actual effort spent | 0 h |
-| Remaining estimate | 49.5 h |
-| Completion (effort) | 32% |
+| Remaining estimate | 46.5 h |
+| Completion (effort) | 36% |
 
 ```
-Overall  [██████░░░░░░░░░░░░░░]  32%  (9/24 tasks, 23.5/73 h)
+Overall  [███████░░░░░░░░░░░░░]  36%  (10/24 tasks, 26.5/73 h)
 ```
 
 ### By phase
@@ -36,12 +36,12 @@ Overall  [██████░░░░░░░░░░░░░░]  32%  (9
 |---|---|---|---|---|---|---|---|---|---|---|
 | 0 | Requirements & architecture | 3 | 3 | 0 | 0 | 0 | 0 | 5.5 | 0 | 100% |
 | 1 | Foundation & mocks | 4 | 4 | 0 | 0 | 0 | 0 | 12.5 | 0 | 100% |
-| 2 | Agent core & tools | 4 | 2 | 0 | 0 | 0 | 2 | 11 | 0 | 50% |
+| 2 | Agent core & tools | 4 | 3 | 0 | 0 | 0 | 1 | 11 | 0 | 77% |
 | 3 | RAG, SQL, API integration | 5 | 0 | 0 | 0 | 0 | 5 | 17 | 0 | 0% |
 | 4 | Permissions & HITL | 2 | 0 | 0 | 0 | 0 | 2 | 8 | 0 | 0% |
 | 5 | LLM evaluation | 3 | 0 | 0 | 0 | 0 | 3 | 11 | 0 | 0% |
 | 6 | UI, observability, docs | 3 | 0 | 0 | 0 | 0 | 3 | 8 | 0 | 0% |
-| **Total** | | **24** | **9** | **0** | **0** | **0** | **15** | **73** | **0** | **32%** |
+| **Total** | | **24** | **10** | **0** | **0** | **0** | **14** | **73** | **0** | **36%** |
 
 ### Task tracker
 
@@ -58,7 +58,7 @@ Estimates are engineering hours including tests. *Actual* is filled in when a ta
 | P1-04 | Mock external payment/shipping APIs | ✅ | 2.5 | — | 2026-11-30 | 2026-11-30 | runtime chaos via POST /admin/config; mock amounts not tied to DB totals (reconcile in P3-05) |
 | P2-01 | LLM client wrapper | ✅ | 1.5 | — | 2026-11-30 | 2026-11-30 |  |
 | P2-02 | Agent tool-use loop | ✅ | 4 | — | 2026-11-30 | 2026-11-30 |  |
-| P2-03 | Read tools: orders, inventory | ⬜ | 3 | — | — | — | |
+| P2-03 | Read tools: orders, inventory | ✅ | 3 | — | 2026-11-30 | 2026-11-30 | also added search_orders |
 | P2-04 | Chat API endpoint + audit log | ⬜ | 2.5 | — | — | — | |
 | P3-01 | RAG ingest: policy docs, chunking, embeddings | ⬜ | 4 | — | — | — | |
 | P3-02 | Hybrid search + RRF + citations | ⬜ | 3 | — | — | — | |
@@ -80,6 +80,7 @@ Newest first. One line per status change or backlog amendment.
 
 | Date | Task | Change | Note |
 |---|---|---|---|
+| 2026-11-30 | P2-03 | ⬜ → ✅ | order & inventory tools |
 | 2026-11-30 | P2-02 | ⬜ → ✅ | agent tool-use loop |
 | 2026-11-30 | P2-01 | ⬜ → ✅ | LLM client wrapper |
 | 2026-11-30 | P1-04 | ⬜ → ✅ | mock payment/shipping APIs |
@@ -236,8 +237,8 @@ Newest first. One line per status change or backlog amendment.
 - **Acceptance criteria:** Correct results for seeded IDs; unknown ID → not_found.
 - **Test cases:** pytest
 - **Estimate:** 3 h
-- **Status:** ⬜
-- **Evidence:** —
+- **Status:** ✅
+- **Evidence:** pytest tests/test_tools_read.py: 9 passed — get_order totals match DB, no PII in output; not_found / invalid_input (SQL-ish id rejected by schema); search_orders count matches SQL, requires a filter, limit ≤50; check_inventory sums match; cs_agent forbidden on inventory; agent+mock-claude+real tool on ORD-1500. Full suite 42 passed
 
 ### P2-04 — Chat API endpoint + audit log
 - **Objective:** Chat API endpoint + audit log.
