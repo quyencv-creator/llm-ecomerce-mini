@@ -5,6 +5,7 @@ Identity: `Authorization: Bearer <JWT>` from POST /auth/login. Role comes only f
 
 import json
 import logging
+import time
 import uuid
 from contextlib import asynccontextmanager
 from typing import Annotated, Any
@@ -23,6 +24,7 @@ from app.auth.roles import ROLE_PERMISSIONS
 from app.db.pool import make_pool
 from app.db.settings import ro_database_url
 from app.ext.client import ExtClient
+from app.obs import setup_logging, trace_id_var
 from app.tools.base import Registry, ToolContext
 from app.tools.registry import default_registry
 
@@ -83,6 +85,7 @@ class ChatOut(BaseModel):
 def create_app(llm: LLM | None = None, registry: Registry | None = None) -> FastAPI:
     @asynccontextmanager
     async def lifespan(app: FastAPI):
+        setup_logging()
         app.state.pool = make_pool()
         app.state.ro_pool = make_pool(ro_database_url())
         await app.state.pool.open()
@@ -97,6 +100,22 @@ def create_app(llm: LLM | None = None, registry: Registry | None = None) -> Fast
 
     app = FastAPI(title="AI E-commerce Operations Assistant", lifespan=lifespan)
 
+    @app.middleware("http")
+    async def trace(request: Request, call_next):
+        """One trace id per request: from X-Trace-Id if the caller sent one, else new. Logged + echoed back."""
+        tid = request.headers.get("x-trace-id") or uuid.uuid4().hex[:16]
+        token = trace_id_var.set(tid)
+        t0 = time.perf_counter()
+        try:
+            response = await call_next(request)
+        finally:
+            trace_id_var.reset(token)
+        response.headers["X-Trace-Id"] = tid
+        log.info("request", extra={"trace_id": tid, "method": request.method, "path": request.url.path,
+                                   "status": response.status_code,
+                                   "latency_ms": int((time.perf_counter() - t0) * 1000)})
+        return response
+
     bearer = HTTPBearer(auto_error=False)
 
     def current_user(request: Request,
@@ -107,7 +126,7 @@ def create_app(llm: LLM | None = None, registry: Registry | None = None) -> Fast
             username, role = verify_token(cred.credentials)
         except AuthError as e:
             raise HTTPException(401, f"invalid token: {e}", headers={"WWW-Authenticate": "Bearer"}) from None
-        return ToolContext(username, role, ROLE_PERMISSIONS[role], uuid.uuid4().hex[:16],
+        return ToolContext(username, role, ROLE_PERMISSIONS[role], trace_id_var.get() or uuid.uuid4().hex[:16],
                            {"db": request.app.state.pool, "ro_db": request.app.state.ro_pool,
                             "ext": request.app.state.ext})
 
@@ -150,6 +169,17 @@ def create_app(llm: LLM | None = None, registry: Registry | None = None) -> Fast
                                       latency_ms=s.latency_ms) for s in r.steps],
                        iterations=r.iterations, input_tokens=r.input_tokens, output_tokens=r.output_tokens,
                        stopped_by_limit=r.stopped_by_limit, backend=getattr(st.llm, "backend", "custom"))
+
+    @app.get("/traces/{trace_id}")
+    async def get_trace(trace_id: str, ctx: Annotated[ToolContext, Depends(current_user)]) -> dict:
+        """Audit trail of one request: every tool call / decision, who, args, allowed, latency."""
+        async with ctx.deps["db"].connection() as conn:
+            rows = await (await conn.execute(
+                "SELECT ts, username, role, tool, args, allowed, latency_ms FROM audit_log WHERE trace_id = %s "
+                "ORDER BY id", (trace_id,))).fetchall()
+        if ctx.role != "admin" and any(r["username"] != ctx.username for r in rows):
+            raise HTTPException(403, "only admin can read other users' traces")
+        return {"trace_id": trace_id, "events": rows}
 
     def _http(e: actions.ActionError) -> HTTPException:
         return HTTPException(e.status_code, {"error": e.code, "message": e.message})

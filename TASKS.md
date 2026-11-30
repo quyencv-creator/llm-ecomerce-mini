@@ -14,20 +14,20 @@ Internal LLM assistant for e-commerce ops staff (orders, payments, inventory, re
 | Metric | Value |
 |---|---|
 | Total tasks | 24 |
-| ✅ Done | 20 |
+| ✅ Done | 21 |
 | 🟨 Implemented, verifying | 0 |
 | 🟦 In progress | 0 |
 | ⛔ Blocked | 1 |
-| ⬜ Not started | 3 |
-| Completion (tasks) | 83% |
+| ⬜ Not started | 2 |
+| Completion (tasks) | 88% |
 | Estimated effort (total) | 73 h |
-| Estimated effort (done tasks) | 63 h |
+| Estimated effort (done tasks) | 65 h |
 | Actual effort spent | 0 h |
-| Remaining estimate | 10 h |
-| Completion (effort) | 86% |
+| Remaining estimate | 8 h |
+| Completion (effort) | 89% |
 
 ```
-Overall  [█████████████████░░░]  86%  (20/24 tasks, 63/73 h)
+Overall  [██████████████████░░]  89%  (21/24 tasks, 65/73 h)
 ```
 
 ### By phase
@@ -40,8 +40,8 @@ Overall  [█████████████████░░░]  86%  (2
 | 3 | RAG, SQL, API integration | 5 | 5 | 0 | 0 | 0 | 0 | 17 | 0 | 100% |
 | 4 | Permissions & HITL | 2 | 2 | 0 | 0 | 0 | 0 | 8 | 0 | 100% |
 | 5 | LLM evaluation | 3 | 2 | 0 | 0 | 1 | 0 | 11 | 0 | 82% |
-| 6 | UI, observability, docs | 3 | 0 | 0 | 0 | 0 | 3 | 8 | 0 | 0% |
-| **Total** | | **24** | **20** | **0** | **0** | **1** | **3** | **73** | **0** | **86%** |
+| 6 | UI, observability, docs | 3 | 1 | 0 | 0 | 0 | 2 | 8 | 0 | 25% |
+| **Total** | | **24** | **21** | **0** | **0** | **1** | **2** | **73** | **0** | **89%** |
 
 ### Task tracker
 
@@ -71,7 +71,7 @@ Estimates are engineering hours including tests. *Actual* is filled in when a ta
 | P5-02 | Eval runner, metrics, LLM judge, report | ✅ | 5 | — | 2026-11-30 | 2026-11-30 | judge (Haiku) wired, runs only on real backend |
 | P5-03 | Run eval on real Claude (when key attached) | ⛔ | 2 | — | 2026-11-30 | — | needs real key: set LLM_BASE_URL=https://api.anthropic.com + LLM_API_KEY in .env, then: uv run python -m eval.runner --judge |
 | P6-01 | Streamlit UI: chat, role switch, tool-call panel, approvals | ⬜ | 4 | — | — | — | |
-| P6-02 | Observability: JSON logs, optional Langfuse | ⬜ | 2 | — | — | — | |
+| P6-02 | Observability: JSON logs, optional Langfuse | ✅ | 2 | — | 2026-11-30 | 2026-11-30 | Langfuse skipped (optional): JSON logs + audit-backed traces cover the demo |
 | P6-03 | README, demo script, interview talking points | ⬜ | 2 | — | — | — | |
 
 ### Update log
@@ -80,6 +80,7 @@ Newest first. One line per status change or backlog amendment.
 
 | Date | Task | Change | Note |
 |---|---|---|---|
+| 2026-11-30 | P6-02 | ⬜ → ✅ | JSON logs + traces |
 | 2026-11-30 | P5-03 | ⬜ → ⛔ | blocked: no Claude API key yet |
 | 2026-11-30 | P5-02 | ⬜ → ✅ | eval runner + report |
 | 2026-11-30 | P5-01 | ⬜ → ✅ | 65 golden cases |
@@ -407,8 +408,8 @@ Newest first. One line per status change or backlog amendment.
 - **Acceptance criteria:** trace visible per request.
 - **Test cases:** manual
 - **Estimate:** 2 h
-- **Status:** ⬜
-- **Evidence:** —
+- **Status:** ✅
+- **Evidence:** app/obs.py JSON formatter (trace_id from ContextVar + extra fields); middleware: X-Trace-Id in/out + request log line; GET /traces/{id} returns audit trail (own traces, admin all). pytest tests/test_obs.py: 2 passed, re-run stable. Full suite 140 passed
 
 ### P6-03 — README, demo script, interview talking points
 - **Objective:** README, demo script, interview talking points.
