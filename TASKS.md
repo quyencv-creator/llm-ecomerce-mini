@@ -14,20 +14,20 @@ Internal LLM assistant for e-commerce ops staff (orders, payments, inventory, re
 | Metric | Value |
 |---|---|
 | Total tasks | 24 |
-| ✅ Done | 5 |
+| ✅ Done | 6 |
 | 🟨 Implemented, verifying | 0 |
 | 🟦 In progress | 0 |
 | ⛔ Blocked | 0 |
-| ⬜ Not started | 19 |
-| Completion (tasks) | 21% |
+| ⬜ Not started | 18 |
+| Completion (tasks) | 25% |
 | Estimated effort (total) | 73 h |
-| Estimated effort (done tasks) | 11.5 h |
+| Estimated effort (done tasks) | 15.5 h |
 | Actual effort spent | 0 h |
-| Remaining estimate | 61.5 h |
-| Completion (effort) | 16% |
+| Remaining estimate | 57.5 h |
+| Completion (effort) | 21% |
 
 ```
-Overall  [███░░░░░░░░░░░░░░░░░]  16%  (5/24 tasks, 11.5/73 h)
+Overall  [████░░░░░░░░░░░░░░░░]  21%  (6/24 tasks, 15.5/73 h)
 ```
 
 ### By phase
@@ -35,13 +35,13 @@ Overall  [███░░░░░░░░░░░░░░░░░]  16%  (5
 | Phase | Theme | Tasks | ✅ | 🟨 | 🟦 | ⛔ | ⬜ | Est (h) | Actual (h) | Progress |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 0 | Requirements & architecture | 3 | 3 | 0 | 0 | 0 | 0 | 5.5 | 0 | 100% |
-| 1 | Foundation & mocks | 4 | 2 | 0 | 0 | 0 | 2 | 12.5 | 0 | 48% |
+| 1 | Foundation & mocks | 4 | 3 | 0 | 0 | 0 | 1 | 12.5 | 0 | 80% |
 | 2 | Agent core & tools | 4 | 0 | 0 | 0 | 0 | 4 | 11 | 0 | 0% |
 | 3 | RAG, SQL, API integration | 5 | 0 | 0 | 0 | 0 | 5 | 17 | 0 | 0% |
 | 4 | Permissions & HITL | 2 | 0 | 0 | 0 | 0 | 2 | 8 | 0 | 0% |
 | 5 | LLM evaluation | 3 | 0 | 0 | 0 | 0 | 3 | 11 | 0 | 0% |
 | 6 | UI, observability, docs | 3 | 0 | 0 | 0 | 0 | 3 | 8 | 0 | 0% |
-| **Total** | | **24** | **5** | **0** | **0** | **0** | **19** | **73** | **0** | **16%** |
+| **Total** | | **24** | **6** | **0** | **0** | **0** | **18** | **73** | **0** | **21%** |
 
 ### Task tracker
 
@@ -54,7 +54,7 @@ Estimates are engineering hours including tests. *Actual* is filled in when a ta
 | P0-03 | Phase 0 review gate | ✅ | 0.5 | — | 2026-11-30 | 2026-11-30 | approved |
 | P1-01 | Repo tooling: uv, ruff, pytest, compose skeleton, .env.example | ✅ | 2 | — | 2026-11-30 | 2026-11-30 | port 5433: 5432 taken on host |
 | P1-02 | Mock Claude API container | ✅ | 4 | — | 2026-11-30 | 2026-11-30 | SDK 2.x uses Bearer auth + httpx2; mock accepts both |
-| P1-03 | DB schema, migrations, Faker seed | ⬜ | 4 | — | — | — | |
+| P1-03 | DB schema, migrations, Faker seed | ✅ | 4 | — | 2026-11-30 | 2026-11-30 | PII view granted; per-role column whitelist enforced in P3-03 |
 | P1-04 | Mock external payment/shipping APIs | ⬜ | 2.5 | — | — | — | |
 | P2-01 | LLM client wrapper | ⬜ | 1.5 | — | — | — | |
 | P2-02 | Agent tool-use loop | ⬜ | 4 | — | — | — | |
@@ -80,6 +80,7 @@ Newest first. One line per status change or backlog amendment.
 
 | Date | Task | Change | Note |
 |---|---|---|---|
+| 2026-11-30 | P1-03 | ⬜ → ✅ | schema, ro role, Faker seed |
 | 2026-11-30 | P1-02 | ⬜ → ✅ | mock Claude API |
 | 2026-11-30 | P1-01 | ⬜ → ✅ | tooling + compose skeleton |
 | 2026-11-30 | P0-03 | → ✅ | Phase 0 approved by user |
@@ -184,8 +185,8 @@ Newest first. One line per status change or backlog amendment.
 - **Acceptance criteria:** Seed loads 1,000 orders; ro role cannot INSERT.
 - **Test cases:** pytest test_db.py
 - **Estimate:** 4 h
-- **Status:** ⬜
-- **Evidence:** —
+- **Status:** ✅
+- **Evidence:** seed: customers 300, products 150, inventory 450, orders 1000, order_items 1997, payments 1000, shipments 744, returns 71; re-seed idempotent. pytest tests/test_db.py: 11 passed (totals = sum of lines; assistant_ro denied on base tables/INSERT/UPDATE/DELETE/DROP; statement_timeout 3s cancels pg_sleep(5))
 
 ### P1-04 — Mock external payment/shipping APIs
 - **Objective:** Mock external payment/shipping APIs.
