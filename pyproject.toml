@@ -13,6 +13,9 @@ dependencies = [
   "anthropic>=0.40",
   "faker>=30.0",
   "psycopg-pool>=3.3.3",
+  "fastembed>=0.9.1",
+  "sqlglot>=30.35.0",
+  "tenacity>=9.2.1",
 ]
 
 [dependency-groups]

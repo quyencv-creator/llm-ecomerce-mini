@@ -14,20 +14,20 @@ Internal LLM assistant for e-commerce ops staff (orders, payments, inventory, re
 | Metric | Value |
 |---|---|
 | Total tasks | 24 |
-| ✅ Done | 11 |
+| ✅ Done | 12 |
 | 🟨 Implemented, verifying | 0 |
 | 🟦 In progress | 0 |
 | ⛔ Blocked | 0 |
-| ⬜ Not started | 13 |
-| Completion (tasks) | 46% |
+| ⬜ Not started | 12 |
+| Completion (tasks) | 50% |
 | Estimated effort (total) | 73 h |
-| Estimated effort (done tasks) | 29 h |
+| Estimated effort (done tasks) | 33 h |
 | Actual effort spent | 0 h |
-| Remaining estimate | 44 h |
-| Completion (effort) | 40% |
+| Remaining estimate | 40 h |
+| Completion (effort) | 45% |
 
 ```
-Overall  [████████░░░░░░░░░░░░]  40%  (11/24 tasks, 29/73 h)
+Overall  [█████████░░░░░░░░░░░]  45%  (12/24 tasks, 33/73 h)
 ```
 
 ### By phase
@@ -37,11 +37,11 @@ Overall  [████████░░░░░░░░░░░░]  40%  (1
 | 0 | Requirements & architecture | 3 | 3 | 0 | 0 | 0 | 0 | 5.5 | 0 | 100% |
 | 1 | Foundation & mocks | 4 | 4 | 0 | 0 | 0 | 0 | 12.5 | 0 | 100% |
 | 2 | Agent core & tools | 4 | 4 | 0 | 0 | 0 | 0 | 11 | 0 | 100% |
-| 3 | RAG, SQL, API integration | 5 | 0 | 0 | 0 | 0 | 5 | 17 | 0 | 0% |
+| 3 | RAG, SQL, API integration | 5 | 1 | 0 | 0 | 0 | 4 | 17 | 0 | 24% |
 | 4 | Permissions & HITL | 2 | 0 | 0 | 0 | 0 | 2 | 8 | 0 | 0% |
 | 5 | LLM evaluation | 3 | 0 | 0 | 0 | 0 | 3 | 11 | 0 | 0% |
 | 6 | UI, observability, docs | 3 | 0 | 0 | 0 | 0 | 3 | 8 | 0 | 0% |
-| **Total** | | **24** | **11** | **0** | **0** | **0** | **13** | **73** | **0** | **40%** |
+| **Total** | | **24** | **12** | **0** | **0** | **0** | **12** | **73** | **0** | **45%** |
 
 ### Task tracker
 
@@ -60,7 +60,7 @@ Estimates are engineering hours including tests. *Actual* is filled in when a ta
 | P2-02 | Agent tool-use loop | ✅ | 4 | — | 2026-11-30 | 2026-11-30 |  |
 | P2-03 | Read tools: orders, inventory | ✅ | 3 | — | 2026-11-30 | 2026-11-30 | also added search_orders |
 | P2-04 | Chat API endpoint + audit log | ✅ | 2.5 | — | 2026-11-30 | 2026-11-30 | D-09: LLM_* env names (shell-exported ANTHROPIC_BASE_URL had routed a smoke test to the real API → 401). LLM errors → 502 |
-| P3-01 | RAG ingest: policy docs, chunking, embeddings | ⬜ | 4 | — | — | — | |
+| P3-01 | RAG ingest: policy docs, chunking, embeddings | ✅ | 4 | — | 2026-11-30 | 2026-11-30 | D-05 resolved: MiniLM-L12 multilingual via fastembed instead of bge-m3 |
 | P3-02 | Hybrid search + RRF + citations | ⬜ | 3 | — | — | — | |
 | P3-03 | Guarded text-to-SQL tool | ⬜ | 5 | — | — | — | |
 | P3-04 | Policy answer with required citations | ⬜ | 2 | — | — | — | |
@@ -80,6 +80,7 @@ Newest first. One line per status change or backlog amendment.
 
 | Date | Task | Change | Note |
 |---|---|---|---|
+| 2026-11-30 | P3-01 | ⬜ → ✅ | RAG ingest |
 | 2026-11-30 | P2-04 | ⬜ → ✅ | chat API + audit log |
 | 2026-11-30 | P2-03 | ⬜ → ✅ | order & inventory tools |
 | 2026-11-30 | P2-02 | ⬜ → ✅ | agent tool-use loop |
@@ -264,8 +265,8 @@ Newest first. One line per status change or backlog amendment.
 - **Acceptance criteria:** doc_chunks populated with embedding + tsv.
 - **Test cases:** pytest
 - **Estimate:** 4 h
-- **Status:** ⬜
-- **Evidence:** —
+- **Status:** ✅
+- **Evidence:** make ingest → "chunks ingested: 30" from 8 Vietnamese policy/SOP docs. pytest tests/test_rag_ingest.py: 5 passed (section chunking w/ title prefix, paragraph split, Vietnamese slugify, unique citations, all 30 rows embedded 384-d + tsv, idempotent)
 
 ### P3-02 — Hybrid search + RRF + citations
 - **Objective:** Hybrid search + RRF + citations.

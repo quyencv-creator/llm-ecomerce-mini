@@ -80,10 +80,18 @@ CREATE TABLE IF NOT EXISTS doc_chunks (
   source      TEXT NOT NULL,
   section     TEXT NOT NULL,
   content     TEXT NOT NULL,
-  embedding   vector(1024),
+  embedding   vector(384),        -- D-05: paraphrase-multilingual-MiniLM-L12-v2
   tsv         tsvector GENERATED ALWAYS AS (to_tsvector('simple', content)) STORED
 );
 CREATE INDEX IF NOT EXISTS doc_chunks_tsv_idx ON doc_chunks USING gin(tsv);
+-- Migrate DBs created with the earlier 1024-d column (empty at that point; re-ingest repopulates).
+DO $$
+BEGIN
+  IF (SELECT atttypmod FROM pg_attribute WHERE attrelid = 'doc_chunks'::regclass AND attname = 'embedding') <> 384 THEN
+    TRUNCATE doc_chunks;
+    ALTER TABLE doc_chunks ALTER COLUMN embedding TYPE vector(384);
+  END IF;
+END $$;
 
 CREATE TABLE IF NOT EXISTS pending_actions (
   id           SERIAL PRIMARY KEY,

@@ -114,7 +114,7 @@ The tool list sent to the LLM is **filtered by role**, and every tool re-checks 
 4. PII columns are excluded from views for roles without `pii:read`.
 
 ### 7.3 RAG
-Markdown chunked by heading (~400 tokens, 50 overlap). Embeddings: `BAAI/bge-m3` (1024-d, multilingual/Vietnamese).
+Markdown chunked by heading (~400 tokens, 50 overlap). Embeddings: `paraphrase-multilingual-MiniLM-L12-v2` (384-d, D-05).
 Hybrid retrieval: pgvector cosine top-20 + Postgres FTS top-20, merged with Reciprocal Rank Fusion, top-5 returned
 with citations. Answers must cite `[policy.md#section]`; no citation → "not found in policy".
 
@@ -145,7 +145,7 @@ against the real model; reports record which backend was used.
 ## 8. Persistence / data model
 
 Tables: `customers`, `products`, `inventory`, `orders`, `order_items`, `payments`, `shipments`, `returns`,
-`doc_chunks(id, source, section, content, embedding vector(1024), tsv tsvector)`, `pending_actions`, `audit_log`.
+`doc_chunks(id, source, section, content, embedding vector(384), tsv tsvector)`, `pending_actions`, `audit_log`.
 Seed: ~300 customers, 1,000 orders, 150 SKUs (Faker `vi_VN`). Every tool call is written to `audit_log`
 (user, role, tool, args, allowed, latency).
 
@@ -190,7 +190,7 @@ Local: compose + mock-claude. "Real" mode: set `LLM_BASE_URL=https://api.anthrop
 | D-02 | Mock Claude server in Docker, same wire format | Mocking in-process; real API now | User will attach real key later; SDK unchanged | ACCEPTED |
 | D-03 | Hand-written agent loop on `anthropic` SDK | LangChain/LlamaIndex agents | Explainable, testable, no hidden prompts | ACCEPTED |
 | D-04 | Postgres + pgvector + FTS | Qdrant/Pinecone | One service, small data | ACCEPTED |
-| D-05 | bge-m3 embeddings, local | Voyage/OpenAI embeddings | Vietnamese quality, offline | PROPOSED (image size ~2 GB) |
+| D-05 | `paraphrase-multilingual-MiniLM-L12-v2` via fastembed (ONNX), 384-d, local | bge-m3 (~2 GB, torch), multilingual-e5-large, Voyage | 0.22 GB, no torch, offline; Vietnamese sanity check: paraphrase cos 0.57 vs unrelated 0.33. Hybrid FTS covers exact terms. Revisit with eval recall | ACCEPTED (P3-01, supersedes bge-m3) |
 | D-06 | Permissions in tool layer + role-filtered tool list | Prompt-only rules | LLM is not a security boundary | ACCEPTED |
 | D-07 | Streamlit UI | Next.js | Fast; focus is backend/AI | ACCEPTED |
 | D-09 | App reads `LLM_BASE_URL`/`LLM_API_KEY`, not `ANTHROPIC_*` | SDK defaults | Shell-exported `ANTHROPIC_BASE_URL` silently sent dev traffic to the real API (found in P2-04) | ACCEPTED |
