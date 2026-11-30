@@ -9,39 +9,39 @@ Internal LLM assistant for e-commerce ops staff (orders, payments, inventory, re
 > **Update this section after every task status change.** Regenerate the tables with
 > `python3 ~/.claude/skills/project-kickoff/scripts/progress.py TASKS.md`, update the task row, and append to *Update log*.
 
-**Last updated:** 2026-11-30 · **Current phase:** Phase 0 (docs written, awaiting review) · **Next task:** P0-03 review gate
+**Last updated:** 2026-11-30 · **Current phase:** Phase 1 · **Next task:** P1-01
 
 | Metric | Value |
 |---|---|
 | Total tasks | 24 |
-| ✅ Done | 0 |
-| 🟨 Implemented, verifying | 2 |
+| ✅ Done | 3 |
+| 🟨 Implemented, verifying | 0 |
 | 🟦 In progress | 0 |
 | ⛔ Blocked | 0 |
-| ⬜ Not started | 22 |
-| Completion (tasks) | 0% |
+| ⬜ Not started | 21 |
+| Completion (tasks) | 12% |
 | Estimated effort (total) | 73 h |
-| Estimated effort (done tasks) | 0 h |
+| Estimated effort (done tasks) | 5.5 h |
 | Actual effort spent | 0 h |
-| Remaining estimate | 73 h |
-| Completion (effort) | 0% |
+| Remaining estimate | 67.5 h |
+| Completion (effort) | 8% |
 
 ```
-Overall  [░░░░░░░░░░░░░░░░░░░░]   0%  (0/24 tasks, 0/73 h)
+Overall  [██░░░░░░░░░░░░░░░░░░]   8%  (3/24 tasks, 5.5/73 h)
 ```
 
 ### By phase
 
 | Phase | Theme | Tasks | ✅ | 🟨 | 🟦 | ⛔ | ⬜ | Est (h) | Actual (h) | Progress |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 0 | Requirements & architecture | 3 | 0 | 2 | 0 | 0 | 1 | 5.5 | 0 | 0% |
+| 0 | Requirements & architecture | 3 | 3 | 0 | 0 | 0 | 0 | 5.5 | 0 | 100% |
 | 1 | Foundation & mocks | 4 | 0 | 0 | 0 | 0 | 4 | 12.5 | 0 | 0% |
 | 2 | Agent core & tools | 4 | 0 | 0 | 0 | 0 | 4 | 11 | 0 | 0% |
 | 3 | RAG, SQL, API integration | 5 | 0 | 0 | 0 | 0 | 5 | 17 | 0 | 0% |
 | 4 | Permissions & HITL | 2 | 0 | 0 | 0 | 0 | 2 | 8 | 0 | 0% |
 | 5 | LLM evaluation | 3 | 0 | 0 | 0 | 0 | 3 | 11 | 0 | 0% |
 | 6 | UI, observability, docs | 3 | 0 | 0 | 0 | 0 | 3 | 8 | 0 | 0% |
-| **Total** | | **24** | **0** | **2** | **0** | **0** | **22** | **73** | **0** | **0%** |
+| **Total** | | **24** | **3** | **0** | **0** | **0** | **21** | **73** | **0** | **8%** |
 
 ### Task tracker
 
@@ -49,9 +49,9 @@ Estimates are engineering hours including tests. *Actual* is filled in when a ta
 
 | ID | Task | Status | Est (h) | Actual (h) | Started | Done | Notes |
 |---|---|---|---|---|---|---|---|
-| P0-01 | Requirements, scope, architecture doc | 🟨 | 3 | — | 2026-11-30 | — | pending review |
-| P0-02 | Phased backlog TASKS.md | 🟨 | 2 | — | 2026-11-30 | — | pending review |
-| P0-03 | Phase 0 review gate | ⬜ | 0.5 | — | — | — | |
+| P0-01 | Requirements, scope, architecture doc | ✅ | 3 | — | 2026-11-30 | 2026-11-30 | approved |
+| P0-02 | Phased backlog TASKS.md | ✅ | 2 | — | 2026-11-30 | 2026-11-30 | approved |
+| P0-03 | Phase 0 review gate | ✅ | 0.5 | — | 2026-11-30 | 2026-11-30 | approved |
 | P1-01 | Repo tooling: uv, ruff, pytest, compose skeleton, .env.example | ⬜ | 2 | — | — | — | |
 | P1-02 | Mock Claude API container | ⬜ | 4 | — | — | — | |
 | P1-03 | DB schema, migrations, Faker seed | ⬜ | 4 | — | — | — | |
@@ -80,6 +80,9 @@ Newest first. One line per status change or backlog amendment.
 
 | Date | Task | Change | Note |
 |---|---|---|---|
+| 2026-11-30 | P0-03 | → ✅ | Phase 0 approved by user |
+| 2026-11-30 | P0-02 | → ✅ | Phase 0 approved by user |
+| 2026-11-30 | P0-01 | → ✅ | Phase 0 approved by user |
 | 2026-11-30 | P0-02 | ⬜ → 🟨 | written, pending user review |
 | 2026-11-30 | P0-01 | ⬜ → 🟨 | written, pending user review |
 | 2026-11-30 | — | TASKS.md created | 24 tasks, 73.0 h estimated |
@@ -120,8 +123,8 @@ Newest first. One line per status change or backlog amendment.
 - **Acceptance criteria:** All 15 sections filled; every PS-xx names a task.
 - **Test cases:** Review by user.
 - **Estimate:** 3 h
-- **Status:** 🟨
-- **Evidence:** docs/ARCHITECTURE.md written (15 sections)
+- **Status:** ✅
+- **Evidence:** manual: user approved Phase 0 on 2026-11-30
 
 ### P0-02 — Phased backlog TASKS.md
 - **Objective:** Phased backlog TASKS.md.
@@ -131,8 +134,8 @@ Newest first. One line per status change or backlog amendment.
 - **Acceptance criteria:** progress.py runs clean; every task has acceptance criteria.
 - **Test cases:** `progress.py TASKS.md`
 - **Estimate:** 2 h
-- **Status:** 🟨
-- **Evidence:** TASKS.md: 24 tasks, 73 h; progress.py OK
+- **Status:** ✅
+- **Evidence:** manual: user approved Phase 0 on 2026-11-30
 
 ### P0-03 — Phase 0 review gate
 - **Objective:** Phase 0 review gate.
@@ -142,8 +145,8 @@ Newest first. One line per status change or backlog amendment.
 - **Acceptance criteria:** User approval recorded in Update log.
 - **Test cases:** manual
 - **Estimate:** 0.5 h
-- **Status:** ⬜
-- **Evidence:** —
+- **Status:** ✅
+- **Evidence:** manual: user approved Phase 0 on 2026-11-30
 
 ---
 
