@@ -1,0 +1,28 @@
+# Ordered rules: first match whose tool is in the request's `tools` wins.
+# args: regex group number (int; 0 = first non-empty group) or a literal.
+# flags: query_from_text -> pass the whole user text as `query`.
+rules:
+  - pattern: '(?:hoàn tiền|refund).*?\b(ORD-\d+)'
+    tool: propose_refund
+    args: {order_id: 1, reason: "customer request"}
+  - pattern: '(?:hủy|huỷ|cancel).*?\b(ORD-\d+)'
+    tool: propose_cancel
+    args: {order_id: 1, reason: "customer request"}
+  - pattern: '(?:thanh toán|payment|trả tiền).*?\b(ORD-\d+)|\b(ORD-\d+)\b.*?(?:thanh toán|payment|trả tiền)'
+    tool: get_payment_status
+    args: {order_id: 0}
+  - pattern: '(?:vận chuyển|giao hàng|ship|tracking|đang ở đâu).*?\b(ORD-\d+)|\b(ORD-\d+)\b.*?(?:vận chuyển|giao hàng|ship|đang ở đâu)'
+    tool: track_shipment
+    args: {order_id: 0}
+  - pattern: '\b(ORD-\d+)\b'
+    tool: get_order
+    args: {order_id: 1}
+  - pattern: '(?:tồn kho|còn hàng|stock|inventory).*?\b(SKU-[A-Z0-9-]+)|\b(SKU-[A-Z0-9-]+)'
+    tool: check_inventory
+    args: {sku: 0}
+  - pattern: '(?:chính sách|đổi trả|bảo hành|policy|quy định|SOP)'
+    tool: search_policy
+    flags: [query_from_text]
+  - pattern: '(?:bao nhiêu|thống kê|doanh thu|top|tổng|count|how many)'
+    tool: run_sql
+    flags: [query_from_text]
