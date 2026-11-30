@@ -14,20 +14,20 @@ Internal LLM assistant for e-commerce ops staff (orders, payments, inventory, re
 | Metric | Value |
 |---|---|
 | Total tasks | 24 |
-| ✅ Done | 8 |
+| ✅ Done | 9 |
 | 🟨 Implemented, verifying | 0 |
 | 🟦 In progress | 0 |
 | ⛔ Blocked | 0 |
-| ⬜ Not started | 16 |
-| Completion (tasks) | 33% |
+| ⬜ Not started | 15 |
+| Completion (tasks) | 38% |
 | Estimated effort (total) | 73 h |
-| Estimated effort (done tasks) | 19.5 h |
+| Estimated effort (done tasks) | 23.5 h |
 | Actual effort spent | 0 h |
-| Remaining estimate | 53.5 h |
-| Completion (effort) | 27% |
+| Remaining estimate | 49.5 h |
+| Completion (effort) | 32% |
 
 ```
-Overall  [█████░░░░░░░░░░░░░░░]  27%  (8/24 tasks, 19.5/73 h)
+Overall  [██████░░░░░░░░░░░░░░]  32%  (9/24 tasks, 23.5/73 h)
 ```
 
 ### By phase
@@ -36,12 +36,12 @@ Overall  [█████░░░░░░░░░░░░░░░]  27%  (8
 |---|---|---|---|---|---|---|---|---|---|---|
 | 0 | Requirements & architecture | 3 | 3 | 0 | 0 | 0 | 0 | 5.5 | 0 | 100% |
 | 1 | Foundation & mocks | 4 | 4 | 0 | 0 | 0 | 0 | 12.5 | 0 | 100% |
-| 2 | Agent core & tools | 4 | 1 | 0 | 0 | 0 | 3 | 11 | 0 | 14% |
+| 2 | Agent core & tools | 4 | 2 | 0 | 0 | 0 | 2 | 11 | 0 | 50% |
 | 3 | RAG, SQL, API integration | 5 | 0 | 0 | 0 | 0 | 5 | 17 | 0 | 0% |
 | 4 | Permissions & HITL | 2 | 0 | 0 | 0 | 0 | 2 | 8 | 0 | 0% |
 | 5 | LLM evaluation | 3 | 0 | 0 | 0 | 0 | 3 | 11 | 0 | 0% |
 | 6 | UI, observability, docs | 3 | 0 | 0 | 0 | 0 | 3 | 8 | 0 | 0% |
-| **Total** | | **24** | **8** | **0** | **0** | **0** | **16** | **73** | **0** | **27%** |
+| **Total** | | **24** | **9** | **0** | **0** | **0** | **15** | **73** | **0** | **32%** |
 
 ### Task tracker
 
@@ -57,7 +57,7 @@ Estimates are engineering hours including tests. *Actual* is filled in when a ta
 | P1-03 | DB schema, migrations, Faker seed | ✅ | 4 | — | 2026-11-30 | 2026-11-30 | PII view granted; per-role column whitelist enforced in P3-03 |
 | P1-04 | Mock external payment/shipping APIs | ✅ | 2.5 | — | 2026-11-30 | 2026-11-30 | runtime chaos via POST /admin/config; mock amounts not tied to DB totals (reconcile in P3-05) |
 | P2-01 | LLM client wrapper | ✅ | 1.5 | — | 2026-11-30 | 2026-11-30 |  |
-| P2-02 | Agent tool-use loop | ⬜ | 4 | — | — | — | |
+| P2-02 | Agent tool-use loop | ✅ | 4 | — | 2026-11-30 | 2026-11-30 |  |
 | P2-03 | Read tools: orders, inventory | ⬜ | 3 | — | — | — | |
 | P2-04 | Chat API endpoint + audit log | ⬜ | 2.5 | — | — | — | |
 | P3-01 | RAG ingest: policy docs, chunking, embeddings | ⬜ | 4 | — | — | — | |
@@ -80,6 +80,7 @@ Newest first. One line per status change or backlog amendment.
 
 | Date | Task | Change | Note |
 |---|---|---|---|
+| 2026-11-30 | P2-02 | ⬜ → ✅ | agent tool-use loop |
 | 2026-11-30 | P2-01 | ⬜ → ✅ | LLM client wrapper |
 | 2026-11-30 | P1-04 | ⬜ → ✅ | mock payment/shipping APIs |
 | 2026-11-30 | P1-03 | ⬜ → ✅ | schema, ro role, Faker seed |
@@ -224,8 +225,8 @@ Newest first. One line per status change or backlog amendment.
 - **Acceptance criteria:** Multi-tool conversation completes; loop cap enforced.
 - **Test cases:** pytest test_loop.py
 - **Estimate:** 4 h
-- **Status:** ⬜
-- **Evidence:** —
+- **Status:** ✅
+- **Evidence:** pytest tests/test_loop.py: 6 passed — mock-claude round trip (2 iterations); 2 tools in parallel <0.35 s for 2×0.2 s; role-filtered tool list + forbidden on execute; not_found/invalid_input/internal_error/unknown_tool returned as is_error tool_results; cap at max_iterations
 
 ### P2-03 — Read tools: orders, inventory
 - **Objective:** Read tools: orders, inventory.
