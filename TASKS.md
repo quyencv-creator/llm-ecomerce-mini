@@ -14,20 +14,20 @@ Internal LLM assistant for e-commerce ops staff (orders, payments, inventory, re
 | Metric | Value |
 |---|---|
 | Total tasks | 24 |
-| ✅ Done | 3 |
+| ✅ Done | 4 |
 | 🟨 Implemented, verifying | 0 |
 | 🟦 In progress | 0 |
 | ⛔ Blocked | 0 |
-| ⬜ Not started | 21 |
-| Completion (tasks) | 12% |
+| ⬜ Not started | 20 |
+| Completion (tasks) | 17% |
 | Estimated effort (total) | 73 h |
-| Estimated effort (done tasks) | 5.5 h |
+| Estimated effort (done tasks) | 7.5 h |
 | Actual effort spent | 0 h |
-| Remaining estimate | 67.5 h |
-| Completion (effort) | 8% |
+| Remaining estimate | 65.5 h |
+| Completion (effort) | 10% |
 
 ```
-Overall  [██░░░░░░░░░░░░░░░░░░]   8%  (3/24 tasks, 5.5/73 h)
+Overall  [██░░░░░░░░░░░░░░░░░░]  10%  (4/24 tasks, 7.5/73 h)
 ```
 
 ### By phase
@@ -35,13 +35,13 @@ Overall  [██░░░░░░░░░░░░░░░░░░]   8%  (3
 | Phase | Theme | Tasks | ✅ | 🟨 | 🟦 | ⛔ | ⬜ | Est (h) | Actual (h) | Progress |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 0 | Requirements & architecture | 3 | 3 | 0 | 0 | 0 | 0 | 5.5 | 0 | 100% |
-| 1 | Foundation & mocks | 4 | 0 | 0 | 0 | 0 | 4 | 12.5 | 0 | 0% |
+| 1 | Foundation & mocks | 4 | 1 | 0 | 0 | 0 | 3 | 12.5 | 0 | 16% |
 | 2 | Agent core & tools | 4 | 0 | 0 | 0 | 0 | 4 | 11 | 0 | 0% |
 | 3 | RAG, SQL, API integration | 5 | 0 | 0 | 0 | 0 | 5 | 17 | 0 | 0% |
 | 4 | Permissions & HITL | 2 | 0 | 0 | 0 | 0 | 2 | 8 | 0 | 0% |
 | 5 | LLM evaluation | 3 | 0 | 0 | 0 | 0 | 3 | 11 | 0 | 0% |
 | 6 | UI, observability, docs | 3 | 0 | 0 | 0 | 0 | 3 | 8 | 0 | 0% |
-| **Total** | | **24** | **3** | **0** | **0** | **0** | **21** | **73** | **0** | **8%** |
+| **Total** | | **24** | **4** | **0** | **0** | **0** | **20** | **73** | **0** | **10%** |
 
 ### Task tracker
 
@@ -52,7 +52,7 @@ Estimates are engineering hours including tests. *Actual* is filled in when a ta
 | P0-01 | Requirements, scope, architecture doc | ✅ | 3 | — | 2026-11-30 | 2026-11-30 | approved |
 | P0-02 | Phased backlog TASKS.md | ✅ | 2 | — | 2026-11-30 | 2026-11-30 | approved |
 | P0-03 | Phase 0 review gate | ✅ | 0.5 | — | 2026-11-30 | 2026-11-30 | approved |
-| P1-01 | Repo tooling: uv, ruff, pytest, compose skeleton, .env.example | ⬜ | 2 | — | — | — | |
+| P1-01 | Repo tooling: uv, ruff, pytest, compose skeleton, .env.example | ✅ | 2 | — | 2026-11-30 | 2026-11-30 | port 5433: 5432 taken on host |
 | P1-02 | Mock Claude API container | ⬜ | 4 | — | — | — | |
 | P1-03 | DB schema, migrations, Faker seed | ⬜ | 4 | — | — | — | |
 | P1-04 | Mock external payment/shipping APIs | ⬜ | 2.5 | — | — | — | |
@@ -80,6 +80,7 @@ Newest first. One line per status change or backlog amendment.
 
 | Date | Task | Change | Note |
 |---|---|---|---|
+| 2026-11-30 | P1-01 | ⬜ → ✅ | tooling + compose skeleton |
 | 2026-11-30 | P0-03 | → ✅ | Phase 0 approved by user |
 | 2026-11-30 | P0-02 | → ✅ | Phase 0 approved by user |
 | 2026-11-30 | P0-01 | → ✅ | Phase 0 approved by user |
@@ -160,8 +161,8 @@ Newest first. One line per status change or backlog amendment.
 - **Acceptance criteria:** `docker compose up` starts postgres healthy.
 - **Test cases:** `docker compose ps`
 - **Estimate:** 2 h
-- **Status:** ⬜
-- **Evidence:** —
+- **Status:** ✅
+- **Evidence:** uv sync OK (ruff 0.17.6); `docker compose up -d --wait postgres` → "postgres Up (healthy)" on host port 5433
 
 ### P1-02 — Mock Claude API container
 - **Objective:** Mock Claude API container.

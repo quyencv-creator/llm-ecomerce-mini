@@ -1,0 +1,33 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    env_file: .env
+    ports: ["${POSTGRES_HOST_PORT:-5433}:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 3s
+      retries: 20
+
+  mock-claude:
+    build: ./mock_claude
+    ports: ["8080:8080"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://localhost:8080/health')"]
+      interval: 5s
+      retries: 10
+
+  mock-ext:
+    build: ./mock_ext
+    ports: ["8090:8090"]
+    environment:
+      LATENCY_MS: ${MOCK_EXT_LATENCY_MS:-100}
+      ERROR_RATE: ${MOCK_EXT_ERROR_RATE:-0.0}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://localhost:8090/health')"]
+      interval: 5s
+      retries: 10
+
+volumes:
+  pgdata:
