@@ -52,3 +52,9 @@ def test_forbidden_tool_is_audited_as_denied(client):
 def test_unknown_role_and_validation(client):
     assert client.post("/chat", json={"message": "x"}, headers={"X-Role": "god"}).status_code == 403
     assert client.post("/chat", json={"message": ""}).status_code == 422
+
+
+def test_chat_policy_answer_has_checked_citations(client):
+    body = client.post("/chat", json={"message": "Chính sách đổi trả đồ lót thế nào?"}).json()
+    assert body["steps"][0]["name"] == "search_policy"
+    assert body["citations"]["applies"] and body["citations"]["valid"] and not body["citations"]["invalid"]

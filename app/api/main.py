@@ -13,6 +13,7 @@ from anthropic import APIError
 from fastapi import Depends, FastAPI, Header, HTTPException, Request
 from pydantic import BaseModel, Field
 
+from app.agent.citations import enforce
 from app.agent.llm_client import LLM, LLMClient
 from app.agent.loop import ToolStep, run_agent
 from app.auth.roles import ROLE_PERMISSIONS
@@ -38,6 +39,14 @@ class StepOut(BaseModel):
     latency_ms: int
 
 
+class CitationsOut(BaseModel):
+    applies: bool
+    valid: list[str]
+    invalid: list[str]
+    says_not_found: bool
+    warning_added: bool
+
+
 class ChatOut(BaseModel):
     trace_id: str
     answer: str
@@ -47,6 +56,7 @@ class ChatOut(BaseModel):
     output_tokens: int
     stopped_by_limit: bool
     backend: str
+    citations: CitationsOut
 
 
 def create_app(llm: LLM | None = None, registry: Registry | None = None) -> FastAPI:
@@ -95,7 +105,8 @@ def create_app(llm: LLM | None = None, registry: Registry | None = None) -> Fast
             raise HTTPException(502, {"error": "llm_unavailable", "trace_id": ctx.trace_id}) from e
         log.info("chat", extra={"trace_id": ctx.trace_id, "user": ctx.username, "role": ctx.role,
                                 "tools": [s.name for s in r.steps], "iterations": r.iterations})
-        return ChatOut(trace_id=ctx.trace_id, answer=r.answer,
+        answer, check = enforce(r.answer, r.steps)
+        return ChatOut(trace_id=ctx.trace_id, answer=answer, citations=CitationsOut(**check.__dict__),
                        steps=[StepOut(name=s.name, input=s.input, ok=s.ok, allowed=s.allowed, output=s.output,
                                       latency_ms=s.latency_ms) for s in r.steps],
                        iterations=r.iterations, input_tokens=r.input_tokens, output_tokens=r.output_tokens,

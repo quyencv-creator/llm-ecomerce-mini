@@ -14,20 +14,20 @@ Internal LLM assistant for e-commerce ops staff (orders, payments, inventory, re
 | Metric | Value |
 |---|---|
 | Total tasks | 24 |
-| ✅ Done | 14 |
+| ✅ Done | 15 |
 | 🟨 Implemented, verifying | 0 |
 | 🟦 In progress | 0 |
 | ⛔ Blocked | 0 |
-| ⬜ Not started | 10 |
-| Completion (tasks) | 58% |
+| ⬜ Not started | 9 |
+| Completion (tasks) | 62% |
 | Estimated effort (total) | 73 h |
-| Estimated effort (done tasks) | 41 h |
+| Estimated effort (done tasks) | 43 h |
 | Actual effort spent | 0 h |
-| Remaining estimate | 32 h |
-| Completion (effort) | 56% |
+| Remaining estimate | 30 h |
+| Completion (effort) | 59% |
 
 ```
-Overall  [███████████░░░░░░░░░]  56%  (14/24 tasks, 41/73 h)
+Overall  [████████████░░░░░░░░]  59%  (15/24 tasks, 43/73 h)
 ```
 
 ### By phase
@@ -37,11 +37,11 @@ Overall  [███████████░░░░░░░░░]  56%  (1
 | 0 | Requirements & architecture | 3 | 3 | 0 | 0 | 0 | 0 | 5.5 | 0 | 100% |
 | 1 | Foundation & mocks | 4 | 4 | 0 | 0 | 0 | 0 | 12.5 | 0 | 100% |
 | 2 | Agent core & tools | 4 | 4 | 0 | 0 | 0 | 0 | 11 | 0 | 100% |
-| 3 | RAG, SQL, API integration | 5 | 3 | 0 | 0 | 0 | 2 | 17 | 0 | 71% |
+| 3 | RAG, SQL, API integration | 5 | 4 | 0 | 0 | 0 | 1 | 17 | 0 | 82% |
 | 4 | Permissions & HITL | 2 | 0 | 0 | 0 | 0 | 2 | 8 | 0 | 0% |
 | 5 | LLM evaluation | 3 | 0 | 0 | 0 | 0 | 3 | 11 | 0 | 0% |
 | 6 | UI, observability, docs | 3 | 0 | 0 | 0 | 0 | 3 | 8 | 0 | 0% |
-| **Total** | | **24** | **14** | **0** | **0** | **0** | **10** | **73** | **0** | **56%** |
+| **Total** | | **24** | **15** | **0** | **0** | **0** | **9** | **73** | **0** | **59%** |
 
 ### Task tracker
 
@@ -63,7 +63,7 @@ Estimates are engineering hours including tests. *Actual* is filled in when a ta
 | P3-01 | RAG ingest: policy docs, chunking, embeddings | ✅ | 4 | — | 2026-11-30 | 2026-11-30 | D-05 resolved: MiniLM-L12 multilingual via fastembed instead of bge-m3 |
 | P3-02 | Hybrid search + RRF + citations | ✅ | 3 | — | 2026-11-30 | 2026-11-30 | 24-case labeled set; no tuning on it |
 | P3-03 | Guarded text-to-SQL tool | ✅ | 5 | — | 2026-11-30 | 2026-11-30 | PII view guard-only at DB level (noted in ARCHITECTURE) |
-| P3-04 | Policy answer with required citations | ⬜ | 2 | — | — | — | |
+| P3-04 | Policy answer with required citations | ✅ | 2 | — | 2026-11-30 | 2026-11-30 | Not-found is model-judged: OOD vs in-domain top cosine not separable (0.64 OOD vs 0.53 in-domain median) → measured in P5 |
 | P3-05 | Payment/shipping tools with retry | ⬜ | 3 | — | — | — | |
 | P4-01 | JWT auth, RBAC, role-filtered tools, PII masking | ⬜ | 4 | — | — | — | |
 | P4-02 | Human-in-the-loop refund/cancel | ⬜ | 4 | — | — | — | |
@@ -80,6 +80,7 @@ Newest first. One line per status change or backlog amendment.
 
 | Date | Task | Change | Note |
 |---|---|---|---|
+| 2026-11-30 | P3-04 | ⬜ → ✅ | citation enforcement |
 | 2026-11-30 | P3-03 | ⬜ → ✅ | guarded text-to-SQL |
 | 2026-11-30 | P3-02 | ⬜ → ✅ | hybrid search + RRF |
 | 2026-11-30 | P3-01 | ⬜ → ✅ | RAG ingest |
@@ -300,8 +301,8 @@ Newest first. One line per status change or backlog amendment.
 - **Acceptance criteria:** No uncited policy answers in eval.
 - **Test cases:** eval rag_*
 - **Estimate:** 2 h
-- **Status:** ⬜
-- **Evidence:** —
+- **Status:** ✅
+- **Evidence:** pytest tests/test_citations.py: 7 passed (valid kept; hallucinated section replaced + warning; uncited policy answer warned; "không đề cập" answer exempt; citation without a search is invalid; non-policy answers untouched; agent+mock cites [doi-tra-hoan-tien.md#hoan-tien]). /chat returns citations{valid,invalid,warning_added}. Full suite 99 passed
 
 ### P3-05 — Payment/shipping tools with retry
 - **Objective:** Payment/shipping tools with retry.
