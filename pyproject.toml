@@ -12,6 +12,7 @@ dependencies = [
   "psycopg[binary]>=3.2",
   "anthropic>=0.40",
   "faker>=30.0",
+  "psycopg-pool>=3.3.3",
 ]
 
 [dependency-groups]

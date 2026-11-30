@@ -14,20 +14,20 @@ Internal LLM assistant for e-commerce ops staff (orders, payments, inventory, re
 | Metric | Value |
 |---|---|
 | Total tasks | 24 |
-| ✅ Done | 7 |
+| ✅ Done | 8 |
 | 🟨 Implemented, verifying | 0 |
 | 🟦 In progress | 0 |
 | ⛔ Blocked | 0 |
-| ⬜ Not started | 17 |
-| Completion (tasks) | 29% |
+| ⬜ Not started | 16 |
+| Completion (tasks) | 33% |
 | Estimated effort (total) | 73 h |
-| Estimated effort (done tasks) | 18 h |
+| Estimated effort (done tasks) | 19.5 h |
 | Actual effort spent | 0 h |
-| Remaining estimate | 55 h |
-| Completion (effort) | 25% |
+| Remaining estimate | 53.5 h |
+| Completion (effort) | 27% |
 
 ```
-Overall  [█████░░░░░░░░░░░░░░░]  25%  (7/24 tasks, 18/73 h)
+Overall  [█████░░░░░░░░░░░░░░░]  27%  (8/24 tasks, 19.5/73 h)
 ```
 
 ### By phase
@@ -36,12 +36,12 @@ Overall  [█████░░░░░░░░░░░░░░░]  25%  (7
 |---|---|---|---|---|---|---|---|---|---|---|
 | 0 | Requirements & architecture | 3 | 3 | 0 | 0 | 0 | 0 | 5.5 | 0 | 100% |
 | 1 | Foundation & mocks | 4 | 4 | 0 | 0 | 0 | 0 | 12.5 | 0 | 100% |
-| 2 | Agent core & tools | 4 | 0 | 0 | 0 | 0 | 4 | 11 | 0 | 0% |
+| 2 | Agent core & tools | 4 | 1 | 0 | 0 | 0 | 3 | 11 | 0 | 14% |
 | 3 | RAG, SQL, API integration | 5 | 0 | 0 | 0 | 0 | 5 | 17 | 0 | 0% |
 | 4 | Permissions & HITL | 2 | 0 | 0 | 0 | 0 | 2 | 8 | 0 | 0% |
 | 5 | LLM evaluation | 3 | 0 | 0 | 0 | 0 | 3 | 11 | 0 | 0% |
 | 6 | UI, observability, docs | 3 | 0 | 0 | 0 | 0 | 3 | 8 | 0 | 0% |
-| **Total** | | **24** | **7** | **0** | **0** | **0** | **17** | **73** | **0** | **25%** |
+| **Total** | | **24** | **8** | **0** | **0** | **0** | **16** | **73** | **0** | **27%** |
 
 ### Task tracker
 
@@ -56,7 +56,7 @@ Estimates are engineering hours including tests. *Actual* is filled in when a ta
 | P1-02 | Mock Claude API container | ✅ | 4 | — | 2026-11-30 | 2026-11-30 | SDK 2.x uses Bearer auth + httpx2; mock accepts both |
 | P1-03 | DB schema, migrations, Faker seed | ✅ | 4 | — | 2026-11-30 | 2026-11-30 | PII view granted; per-role column whitelist enforced in P3-03 |
 | P1-04 | Mock external payment/shipping APIs | ✅ | 2.5 | — | 2026-11-30 | 2026-11-30 | runtime chaos via POST /admin/config; mock amounts not tied to DB totals (reconcile in P3-05) |
-| P2-01 | LLM client wrapper | ⬜ | 1.5 | — | — | — | |
+| P2-01 | LLM client wrapper | ✅ | 1.5 | — | 2026-11-30 | 2026-11-30 |  |
 | P2-02 | Agent tool-use loop | ⬜ | 4 | — | — | — | |
 | P2-03 | Read tools: orders, inventory | ⬜ | 3 | — | — | — | |
 | P2-04 | Chat API endpoint + audit log | ⬜ | 2.5 | — | — | — | |
@@ -80,6 +80,7 @@ Newest first. One line per status change or backlog amendment.
 
 | Date | Task | Change | Note |
 |---|---|---|---|
+| 2026-11-30 | P2-01 | ⬜ → ✅ | LLM client wrapper |
 | 2026-11-30 | P1-04 | ⬜ → ✅ | mock payment/shipping APIs |
 | 2026-11-30 | P1-03 | ⬜ → ✅ | schema, ro role, Faker seed |
 | 2026-11-30 | P1-02 | ⬜ → ✅ | mock Claude API |
@@ -212,8 +213,8 @@ Newest first. One line per status change or backlog amendment.
 - **Acceptance criteria:** Works against mock-claude; switch via env only.
 - **Test cases:** pytest
 - **Estimate:** 1.5 h
-- **Status:** ⬜
-- **Evidence:** —
+- **Status:** ✅
+- **Evidence:** pytest tests/test_llm_client.py: 2 passed (tool_use via mock, stats recorded; env switch → backend=anthropic, model=claude-opus-5-5)
 
 ### P2-02 — Agent tool-use loop
 - **Objective:** Agent tool-use loop.
