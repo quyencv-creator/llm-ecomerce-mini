@@ -14,20 +14,20 @@ Internal LLM assistant for e-commerce ops staff (orders, payments, inventory, re
 | Metric | Value |
 |---|---|
 | Total tasks | 24 |
-| ✅ Done | 4 |
+| ✅ Done | 5 |
 | 🟨 Implemented, verifying | 0 |
 | 🟦 In progress | 0 |
 | ⛔ Blocked | 0 |
-| ⬜ Not started | 20 |
-| Completion (tasks) | 17% |
+| ⬜ Not started | 19 |
+| Completion (tasks) | 21% |
 | Estimated effort (total) | 73 h |
-| Estimated effort (done tasks) | 7.5 h |
+| Estimated effort (done tasks) | 11.5 h |
 | Actual effort spent | 0 h |
-| Remaining estimate | 65.5 h |
-| Completion (effort) | 10% |
+| Remaining estimate | 61.5 h |
+| Completion (effort) | 16% |
 
 ```
-Overall  [██░░░░░░░░░░░░░░░░░░]  10%  (4/24 tasks, 7.5/73 h)
+Overall  [███░░░░░░░░░░░░░░░░░]  16%  (5/24 tasks, 11.5/73 h)
 ```
 
 ### By phase
@@ -35,13 +35,13 @@ Overall  [██░░░░░░░░░░░░░░░░░░]  10%  (4
 | Phase | Theme | Tasks | ✅ | 🟨 | 🟦 | ⛔ | ⬜ | Est (h) | Actual (h) | Progress |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 0 | Requirements & architecture | 3 | 3 | 0 | 0 | 0 | 0 | 5.5 | 0 | 100% |
-| 1 | Foundation & mocks | 4 | 1 | 0 | 0 | 0 | 3 | 12.5 | 0 | 16% |
+| 1 | Foundation & mocks | 4 | 2 | 0 | 0 | 0 | 2 | 12.5 | 0 | 48% |
 | 2 | Agent core & tools | 4 | 0 | 0 | 0 | 0 | 4 | 11 | 0 | 0% |
 | 3 | RAG, SQL, API integration | 5 | 0 | 0 | 0 | 0 | 5 | 17 | 0 | 0% |
 | 4 | Permissions & HITL | 2 | 0 | 0 | 0 | 0 | 2 | 8 | 0 | 0% |
 | 5 | LLM evaluation | 3 | 0 | 0 | 0 | 0 | 3 | 11 | 0 | 0% |
 | 6 | UI, observability, docs | 3 | 0 | 0 | 0 | 0 | 3 | 8 | 0 | 0% |
-| **Total** | | **24** | **4** | **0** | **0** | **0** | **20** | **73** | **0** | **10%** |
+| **Total** | | **24** | **5** | **0** | **0** | **0** | **19** | **73** | **0** | **16%** |
 
 ### Task tracker
 
@@ -53,7 +53,7 @@ Estimates are engineering hours including tests. *Actual* is filled in when a ta
 | P0-02 | Phased backlog TASKS.md | ✅ | 2 | — | 2026-11-30 | 2026-11-30 | approved |
 | P0-03 | Phase 0 review gate | ✅ | 0.5 | — | 2026-11-30 | 2026-11-30 | approved |
 | P1-01 | Repo tooling: uv, ruff, pytest, compose skeleton, .env.example | ✅ | 2 | — | 2026-11-30 | 2026-11-30 | port 5433: 5432 taken on host |
-| P1-02 | Mock Claude API container | ⬜ | 4 | — | — | — | |
+| P1-02 | Mock Claude API container | ✅ | 4 | — | 2026-11-30 | 2026-11-30 | SDK 2.x uses Bearer auth + httpx2; mock accepts both |
 | P1-03 | DB schema, migrations, Faker seed | ⬜ | 4 | — | — | — | |
 | P1-04 | Mock external payment/shipping APIs | ⬜ | 2.5 | — | — | — | |
 | P2-01 | LLM client wrapper | ⬜ | 1.5 | — | — | — | |
@@ -80,6 +80,7 @@ Newest first. One line per status change or backlog amendment.
 
 | Date | Task | Change | Note |
 |---|---|---|---|
+| 2026-11-30 | P1-02 | ⬜ → ✅ | mock Claude API |
 | 2026-11-30 | P1-01 | ⬜ → ✅ | tooling + compose skeleton |
 | 2026-11-30 | P0-03 | → ✅ | Phase 0 approved by user |
 | 2026-11-30 | P0-02 | → ✅ | Phase 0 approved by user |
@@ -172,8 +173,8 @@ Newest first. One line per status change or backlog amendment.
 - **Acceptance criteria:** Official `anthropic` SDK with base_url=mock gets valid Message incl. tool_use.
 - **Test cases:** pytest test_mock_claude.py (SDK round-trip)
 - **Estimate:** 4 h
-- **Status:** ⬜
-- **Evidence:** —
+- **Status:** ✅
+- **Evidence:** pytest tests/test_mock_claude.py: 7 passed (SDK 2.14 via httpx2 ASGI). Container: `docker compose up --wait mock-claude` Healthy; SDK call → tool_use get_payment_status {"order_id": "ORD-1023"}, usage in=40 out=32
 
 ### P1-03 — DB schema, migrations, Faker seed
 - **Objective:** DB schema, migrations, Faker seed.

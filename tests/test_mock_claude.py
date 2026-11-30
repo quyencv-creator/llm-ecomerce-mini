@@ -8,7 +8,7 @@ import pytest
 from anthropic import AsyncAnthropic, AuthenticationError
 
 sys.path.insert(0, str(Path(__file__).parents[1] / "mock_claude"))
-from server import app  # noqa: E402
+from server import app
 
 TOOLS = [
     {"name": n, "description": n, "input_schema": {"type": "object", "properties": {}}}
