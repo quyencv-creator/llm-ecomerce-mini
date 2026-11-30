@@ -1,7 +1,8 @@
 """Thin wrapper over the Anthropic SDK (ARCHITECTURE §4, D-02).
 
-Backend is chosen only by env: ANTHROPIC_BASE_URL (mock-claude or https://api.anthropic.com), ANTHROPIC_API_KEY,
-LLM_MODEL. The wrapper adds per-call latency/token logging and a Protocol so tests can inject a fake.
+Backend is chosen only by env: LLM_BASE_URL (mock-claude or https://api.anthropic.com), LLM_API_KEY, LLM_MODEL.
+Project-specific names on purpose: a shell may already export ANTHROPIC_BASE_URL (e.g. Claude Code does), which
+must never silently redirect this app to the real API. The wrapper adds per-call latency/token logging and a Protocol so tests can inject a fake.
 """
 
 from __future__ import annotations
@@ -37,10 +38,10 @@ class CallStats:
 class LLMClient:
     def __init__(self, base_url: str | None = None, api_key: str | None = None, model: str | None = None,
                  http_client: Any = None, max_retries: int = 2) -> None:
-        self.base_url = base_url or os.getenv("ANTHROPIC_BASE_URL", "http://localhost:8080")
+        self.base_url = base_url or os.getenv("LLM_BASE_URL", "http://localhost:8080")
         self.model = model or os.getenv("LLM_MODEL", "claude-sonnet-5-5")
         kwargs: dict[str, Any] = {"base_url": self.base_url, "max_retries": max_retries,
-                                  "api_key": api_key or os.getenv("ANTHROPIC_API_KEY", "mock-key")}
+                                  "api_key": api_key or os.getenv("LLM_API_KEY", "mock-key")}
         if http_client is not None:
             kwargs["http_client"] = http_client
         self._client = AsyncAnthropic(**kwargs)

@@ -20,7 +20,7 @@ small enough to explain end to end in an interview.
    framework — so every step can be logged, tested and explained.
 3. **One database.** PostgreSQL holds business data *and* vectors (pgvector) *and* full-text index.
 4. **Runs offline by default.** A Docker **mock Claude API** speaks the Anthropic Messages wire format; switching to
-   the real API is a change of `ANTHROPIC_BASE_URL` + `ANTHROPIC_API_KEY` only (D-02).
+   the real API is a change of `LLM_BASE_URL` + `LLM_API_KEY` only (D-02; not `ANTHROPIC_*`, see D-09).
 5. **Measured, not claimed.** Every capability has golden eval cases; results are reported as numbers per run.
 6. **Write actions need a human.** The assistant may *propose* a refund/cancel; a human with the right role approves.
 
@@ -179,8 +179,8 @@ JWT (HS256, demo users seeded); role from token only, never from chat text; PII 
 role; prompt-injection test cases in eval; secrets only via `.env` (git-ignored).
 
 ## 12. Local vs production
-Local: compose + mock-claude. "Real" mode: set `ANTHROPIC_BASE_URL=https://api.anthropic.com`,
-`ANTHROPIC_API_KEY`, `LLM_MODEL=claude-sonnet-5-5`. No other change.
+Local: compose + mock-claude. "Real" mode: set `LLM_BASE_URL=https://api.anthropic.com`,
+`LLM_API_KEY`, `LLM_MODEL=claude-sonnet-5-5`. No other change.
 
 ## 13. Key decisions
 
@@ -193,6 +193,7 @@ Local: compose + mock-claude. "Real" mode: set `ANTHROPIC_BASE_URL=https://api.a
 | D-05 | bge-m3 embeddings, local | Voyage/OpenAI embeddings | Vietnamese quality, offline | PROPOSED (image size ~2 GB) |
 | D-06 | Permissions in tool layer + role-filtered tool list | Prompt-only rules | LLM is not a security boundary | ACCEPTED |
 | D-07 | Streamlit UI | Next.js | Fast; focus is backend/AI | ACCEPTED |
+| D-09 | App reads `LLM_BASE_URL`/`LLM_API_KEY`, not `ANTHROPIC_*` | SDK defaults | Shell-exported `ANTHROPIC_BASE_URL` silently sent dev traffic to the real API (found in P2-04) | ACCEPTED |
 | D-08 | Golden YAML + pytest eval, Haiku as judge | Ragas only | Transparent metrics; Ragas optional add-on | ACCEPTED |
 
 ## 14. Problems and risks

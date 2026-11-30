@@ -13,7 +13,13 @@ async def test_create_records_stats(mock_llm):
 
 
 def test_backend_switch_by_env(monkeypatch):
-    monkeypatch.setenv("ANTHROPIC_BASE_URL", "https://api.anthropic.com")
+    monkeypatch.setenv("LLM_BASE_URL", "https://api.anthropic.com")
     monkeypatch.setenv("LLM_MODEL", "claude-opus-5-5")
     c = LLMClient()
     assert c.backend == "anthropic" and c.model == "claude-opus-5-5"
+
+
+def test_ignores_ambient_anthropic_env(monkeypatch):
+    monkeypatch.delenv("LLM_BASE_URL", raising=False)
+    monkeypatch.setenv("ANTHROPIC_BASE_URL", "https://api.anthropic.com")
+    assert LLMClient().backend == "mock"
