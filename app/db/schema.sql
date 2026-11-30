@@ -107,6 +107,13 @@ CREATE TABLE IF NOT EXISTS pending_actions (
   decided_at   TIMESTAMPTZ
 );
 
+ALTER TABLE pending_actions ADD COLUMN IF NOT EXISTS decision_note TEXT;
+ALTER TABLE pending_actions ADD COLUMN IF NOT EXISTS result JSONB;
+ALTER TABLE pending_actions ADD COLUMN IF NOT EXISTS error TEXT;
+-- at most one open (PENDING/APPROVED) action of each kind per order
+CREATE UNIQUE INDEX IF NOT EXISTS pending_actions_one_open_idx ON pending_actions(order_id, kind)
+  WHERE status IN ('PENDING', 'APPROVED');
+
 CREATE TABLE IF NOT EXISTS audit_log (
   id          BIGSERIAL PRIMARY KEY,
   ts          TIMESTAMPTZ NOT NULL DEFAULT now(),

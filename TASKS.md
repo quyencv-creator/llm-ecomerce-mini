@@ -9,25 +9,25 @@ Internal LLM assistant for e-commerce ops staff (orders, payments, inventory, re
 > **Update this section after every task status change.** Regenerate the tables with
 > `python3 ~/.claude/skills/project-kickoff/scripts/progress.py TASKS.md`, update the task row, and append to *Update log*.
 
-**Last updated:** 2026-11-30 · **Current phase:** Phase 4 · **Next task:** P4-01
+**Last updated:** 2026-11-30 · **Current phase:** Phase 5 · **Next task:** P5-01
 
 | Metric | Value |
 |---|---|
 | Total tasks | 24 |
-| ✅ Done | 17 |
+| ✅ Done | 18 |
 | 🟨 Implemented, verifying | 0 |
 | 🟦 In progress | 0 |
 | ⛔ Blocked | 0 |
-| ⬜ Not started | 7 |
-| Completion (tasks) | 71% |
+| ⬜ Not started | 6 |
+| Completion (tasks) | 75% |
 | Estimated effort (total) | 73 h |
-| Estimated effort (done tasks) | 50 h |
+| Estimated effort (done tasks) | 54 h |
 | Actual effort spent | 0 h |
-| Remaining estimate | 23 h |
-| Completion (effort) | 68% |
+| Remaining estimate | 19 h |
+| Completion (effort) | 74% |
 
 ```
-Overall  [██████████████░░░░░░]  68%  (17/24 tasks, 50/73 h)
+Overall  [███████████████░░░░░]  74%  (18/24 tasks, 54/73 h)
 ```
 
 ### By phase
@@ -38,10 +38,10 @@ Overall  [██████████████░░░░░░]  68%  (1
 | 1 | Foundation & mocks | 4 | 4 | 0 | 0 | 0 | 0 | 12.5 | 0 | 100% |
 | 2 | Agent core & tools | 4 | 4 | 0 | 0 | 0 | 0 | 11 | 0 | 100% |
 | 3 | RAG, SQL, API integration | 5 | 5 | 0 | 0 | 0 | 0 | 17 | 0 | 100% |
-| 4 | Permissions & HITL | 2 | 1 | 0 | 0 | 0 | 1 | 8 | 0 | 50% |
+| 4 | Permissions & HITL | 2 | 2 | 0 | 0 | 0 | 0 | 8 | 0 | 100% |
 | 5 | LLM evaluation | 3 | 0 | 0 | 0 | 0 | 3 | 11 | 0 | 0% |
 | 6 | UI, observability, docs | 3 | 0 | 0 | 0 | 0 | 3 | 8 | 0 | 0% |
-| **Total** | | **24** | **17** | **0** | **0** | **0** | **7** | **73** | **0** | **68%** |
+| **Total** | | **24** | **18** | **0** | **0** | **0** | **6** | **73** | **0** | **74%** |
 
 ### Task tracker
 
@@ -66,7 +66,7 @@ Estimates are engineering hours including tests. *Actual* is filled in when a ta
 | P3-04 | Policy answer with required citations | ✅ | 2 | — | 2026-11-30 | 2026-11-30 | Not-found is model-judged: OOD vs in-domain top cosine not separable (0.64 OOD vs 0.53 in-domain median) → measured in P5 |
 | P3-05 | Payment/shipping tools with retry | ✅ | 3 | — | 2026-11-30 | 2026-11-30 | Amount from order record (mock gateway amounts synthetic); in_sync flag compares gateway vs cached status |
 | P4-01 | JWT auth, RBAC, role-filtered tools, PII masking | ✅ | 4 | — | 2026-11-30 | 2026-11-30 | demo users in code (scrypt); JWT_SECRET env, dev default |
-| P4-02 | Human-in-the-loop refund/cancel | ⬜ | 4 | — | — | — | |
+| P4-02 | Human-in-the-loop refund/cancel | ✅ | 4 | — | 2026-11-30 | 2026-11-30 | added cancel:approve (ops/admin) |
 | P5-01 | Golden eval cases (60+) | ⬜ | 4 | — | — | — | |
 | P5-02 | Eval runner, metrics, LLM judge, report | ⬜ | 5 | — | — | — | |
 | P5-03 | Run eval on real Claude (when key attached) | ⬜ | 2 | — | — | — | |
@@ -80,6 +80,7 @@ Newest first. One line per status change or backlog amendment.
 
 | Date | Task | Change | Note |
 |---|---|---|---|
+| 2026-11-30 | P4-02 | ⬜ → ✅ | human-in-the-loop actions |
 | 2026-11-30 | P4-01 | ⬜ → ✅ | JWT, RBAC, PII masking |
 | 2026-11-30 | P3-05 | ⬜ → ✅ | payment/shipping tools with retry |
 | 2026-11-30 | P3-04 | ⬜ → ✅ | citation enforcement |
@@ -340,8 +341,8 @@ Newest first. One line per status change or backlog amendment.
 - **Acceptance criteria:** Only refund:approve can approve; execution calls payment API.
 - **Test cases:** pytest test_actions.py
 - **Estimate:** 4 h
-- **Status:** ⬜
-- **Evidence:** —
+- **Status:** ✅
+- **Evidence:** pytest tests/test_actions.py: 7 passed via HTTP API + mock-ext container — CS proposes refund → PENDING, no money moved; CS/ops approve → 403; finance approve → EXECUTED, payment refunded; 2nd approve → 409, gateway shows exactly one refund for key action-<id>; proposer cannot approve own (four_eyes); >5M refund: finance 403 needs_admin, admin OK; not_refundable / duplicate / not_cancellable rules; cancel needs cancel:approve, executes + flags refund follow-up; reject → REJECTED then approve 409; gateway outage → FAILED, re-approve → EXECUTED; /actions scoped by permission. Denials audited (separate txn). Full suite 132 passed twice, 0 leftover actions
 
 ---
 

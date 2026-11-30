@@ -4,10 +4,10 @@
 rules:
   - pattern: '(?:hoàn tiền|refund).*?\b(ORD-\d+)'
     tool: propose_refund
-    args: {order_id: 1, reason: "customer request"}
+    args: {order_id: 1, reason: "khách yêu cầu qua trợ lý"}
   - pattern: '(?:hủy|huỷ|cancel).*?\b(ORD-\d+)'
     tool: propose_cancel
-    args: {order_id: 1, reason: "customer request"}
+    args: {order_id: 1, reason: "khách yêu cầu qua trợ lý"}
   - pattern: '(?:thanh toán|payment|trả tiền).*?\b(ORD-\d+)|\b(ORD-\d+)\b.*?(?:thanh toán|payment|trả tiền)'
     tool: get_payment_status
     args: {order_id: 0}

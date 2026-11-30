@@ -14,6 +14,7 @@ from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel, Field
 
+from app.actions import service as actions
 from app.agent.citations import enforce
 from app.agent.llm_client import LLM, LLMClient
 from app.agent.loop import ToolStep, run_agent
@@ -39,6 +40,10 @@ class TokenOut(BaseModel):
     username: str
     role: str
     permissions: list[str]
+
+
+class DecisionIn(BaseModel):
+    note: str | None = Field(default=None, max_length=500)
 
 
 class ChatIn(BaseModel):
@@ -145,6 +150,32 @@ def create_app(llm: LLM | None = None, registry: Registry | None = None) -> Fast
                                       latency_ms=s.latency_ms) for s in r.steps],
                        iterations=r.iterations, input_tokens=r.input_tokens, output_tokens=r.output_tokens,
                        stopped_by_limit=r.stopped_by_limit, backend=getattr(st.llm, "backend", "custom"))
+
+    def _http(e: actions.ActionError) -> HTTPException:
+        return HTTPException(e.status_code, {"error": e.code, "message": e.message})
+
+    @app.get("/actions")
+    async def list_actions(ctx: Annotated[ToolContext, Depends(current_user)], status: str | None = None) -> list:
+        try:
+            return await actions.list_actions(ctx, status)
+        except actions.ActionError as e:
+            raise _http(e) from None
+
+    @app.post("/actions/{action_id}/approve")
+    async def approve(action_id: int, ctx: Annotated[ToolContext, Depends(current_user)],
+                      body: DecisionIn | None = None) -> dict:
+        try:
+            return await actions.approve(action_id, ctx, body.note if body else None)
+        except actions.ActionError as e:
+            raise _http(e) from None
+
+    @app.post("/actions/{action_id}/reject")
+    async def reject(action_id: int, ctx: Annotated[ToolContext, Depends(current_user)],
+                     body: DecisionIn | None = None) -> dict:
+        try:
+            return await actions.reject(action_id, ctx, body.note if body else None)
+        except actions.ActionError as e:
+            raise _http(e) from None
 
     return app
 

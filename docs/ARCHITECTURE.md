@@ -138,9 +138,13 @@ against the real model; reports record which backend was used.
 | Role | Permissions |
 |---|---|
 | `cs_agent` | order:read, shipment:read, policy:read, refund:propose |
-| `ops` | + inventory:read, sql:read, cancel:propose |
+| `ops` | + inventory:read, sql:read, cancel:propose, cancel:approve |
 | `finance` | order:read, payment:read, sql:read, refund:approve, pii:read |
 | `admin` | all |
+
+Approval rules (P4-02): four-eyes — the proposer can never approve their own action; refunds above 5,000,000 VND
+need `admin` (policy: head of Finance); FAILED actions can be re-approved (refund retries reuse idempotency key
+`action-<id>`, so the gateway never pays twice).
 
 ## 8. Persistence / data model
 
