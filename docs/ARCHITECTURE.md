@@ -216,3 +216,7 @@ Local: compose + mock-claude. "Real" mode: set `LLM_BASE_URL=https://api.anthrop
 
 Phase 0 gate (2026-11-30): approved. Open questions 1–4 remain open; defaults until answered: e5-small vs bge-m3
 decided in P3-01, Streamlit, English docs, non-streaming v1.
+
+P3-03 note: `assistant_ro` can SELECT `v_customers_pii` at the DB level; the per-role PII restriction for `run_sql` is
+enforced by the static guard's role whitelist (layer 2). Hardening option (P4-01): a second DB role without the PII
+grant used for roles lacking `pii:read`.

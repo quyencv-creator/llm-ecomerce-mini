@@ -17,6 +17,7 @@ from app.agent.llm_client import LLM, LLMClient
 from app.agent.loop import ToolStep, run_agent
 from app.auth.roles import ROLE_PERMISSIONS
 from app.db.pool import make_pool
+from app.db.settings import ro_database_url
 from app.tools.base import Registry, ToolContext
 from app.tools.registry import default_registry
 
@@ -52,10 +53,13 @@ def create_app(llm: LLM | None = None, registry: Registry | None = None) -> Fast
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         app.state.pool = make_pool()
+        app.state.ro_pool = make_pool(ro_database_url())
         await app.state.pool.open()
+        await app.state.ro_pool.open()
         app.state.llm = llm or LLMClient()
         app.state.registry = registry or default_registry()
         yield
+        await app.state.ro_pool.close()
         await app.state.pool.close()
 
     app = FastAPI(title="AI E-commerce Operations Assistant", lifespan=lifespan)
@@ -65,7 +69,7 @@ def create_app(llm: LLM | None = None, registry: Registry | None = None) -> Fast
         if x_role not in ROLE_PERMISSIONS:
             raise HTTPException(403, f"unknown role '{x_role}'")
         return ToolContext(x_user, x_role, ROLE_PERMISSIONS[x_role], uuid.uuid4().hex[:16],
-                           {"db": request.app.state.pool})
+                           {"db": request.app.state.pool, "ro_db": request.app.state.ro_pool})
 
     async def audit(step: ToolStep, ctx: ToolContext) -> None:
         async with ctx.deps["db"].connection() as conn:

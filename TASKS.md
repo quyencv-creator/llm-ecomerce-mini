@@ -14,20 +14,20 @@ Internal LLM assistant for e-commerce ops staff (orders, payments, inventory, re
 | Metric | Value |
 |---|---|
 | Total tasks | 24 |
-| ✅ Done | 13 |
+| ✅ Done | 14 |
 | 🟨 Implemented, verifying | 0 |
 | 🟦 In progress | 0 |
 | ⛔ Blocked | 0 |
-| ⬜ Not started | 11 |
-| Completion (tasks) | 54% |
+| ⬜ Not started | 10 |
+| Completion (tasks) | 58% |
 | Estimated effort (total) | 73 h |
-| Estimated effort (done tasks) | 36 h |
+| Estimated effort (done tasks) | 41 h |
 | Actual effort spent | 0 h |
-| Remaining estimate | 37 h |
-| Completion (effort) | 49% |
+| Remaining estimate | 32 h |
+| Completion (effort) | 56% |
 
 ```
-Overall  [██████████░░░░░░░░░░]  49%  (13/24 tasks, 36/73 h)
+Overall  [███████████░░░░░░░░░]  56%  (14/24 tasks, 41/73 h)
 ```
 
 ### By phase
@@ -37,11 +37,11 @@ Overall  [██████████░░░░░░░░░░]  49%  (1
 | 0 | Requirements & architecture | 3 | 3 | 0 | 0 | 0 | 0 | 5.5 | 0 | 100% |
 | 1 | Foundation & mocks | 4 | 4 | 0 | 0 | 0 | 0 | 12.5 | 0 | 100% |
 | 2 | Agent core & tools | 4 | 4 | 0 | 0 | 0 | 0 | 11 | 0 | 100% |
-| 3 | RAG, SQL, API integration | 5 | 2 | 0 | 0 | 0 | 3 | 17 | 0 | 41% |
+| 3 | RAG, SQL, API integration | 5 | 3 | 0 | 0 | 0 | 2 | 17 | 0 | 71% |
 | 4 | Permissions & HITL | 2 | 0 | 0 | 0 | 0 | 2 | 8 | 0 | 0% |
 | 5 | LLM evaluation | 3 | 0 | 0 | 0 | 0 | 3 | 11 | 0 | 0% |
 | 6 | UI, observability, docs | 3 | 0 | 0 | 0 | 0 | 3 | 8 | 0 | 0% |
-| **Total** | | **24** | **13** | **0** | **0** | **0** | **11** | **73** | **0** | **49%** |
+| **Total** | | **24** | **14** | **0** | **0** | **0** | **10** | **73** | **0** | **56%** |
 
 ### Task tracker
 
@@ -62,7 +62,7 @@ Estimates are engineering hours including tests. *Actual* is filled in when a ta
 | P2-04 | Chat API endpoint + audit log | ✅ | 2.5 | — | 2026-11-30 | 2026-11-30 | D-09: LLM_* env names (shell-exported ANTHROPIC_BASE_URL had routed a smoke test to the real API → 401). LLM errors → 502 |
 | P3-01 | RAG ingest: policy docs, chunking, embeddings | ✅ | 4 | — | 2026-11-30 | 2026-11-30 | D-05 resolved: MiniLM-L12 multilingual via fastembed instead of bge-m3 |
 | P3-02 | Hybrid search + RRF + citations | ✅ | 3 | — | 2026-11-30 | 2026-11-30 | 24-case labeled set; no tuning on it |
-| P3-03 | Guarded text-to-SQL tool | ⬜ | 5 | — | — | — | |
+| P3-03 | Guarded text-to-SQL tool | ✅ | 5 | — | 2026-11-30 | 2026-11-30 | PII view guard-only at DB level (noted in ARCHITECTURE) |
 | P3-04 | Policy answer with required citations | ⬜ | 2 | — | — | — | |
 | P3-05 | Payment/shipping tools with retry | ⬜ | 3 | — | — | — | |
 | P4-01 | JWT auth, RBAC, role-filtered tools, PII masking | ⬜ | 4 | — | — | — | |
@@ -80,6 +80,7 @@ Newest first. One line per status change or backlog amendment.
 
 | Date | Task | Change | Note |
 |---|---|---|---|
+| 2026-11-30 | P3-03 | ⬜ → ✅ | guarded text-to-SQL |
 | 2026-11-30 | P3-02 | ⬜ → ✅ | hybrid search + RRF |
 | 2026-11-30 | P3-01 | ⬜ → ✅ | RAG ingest |
 | 2026-11-30 | P2-04 | ⬜ → ✅ | chat API + audit log |
@@ -288,8 +289,8 @@ Newest first. One line per status change or backlog amendment.
 - **Acceptance criteria:** All sql_injection cases blocked; valid queries return rows.
 - **Test cases:** pytest test_sql_guard.py
 - **Estimate:** 5 h
-- **Status:** ⬜
-- **Evidence:** —
+- **Status:** ✅
+- **Evidence:** pytest tests/test_sql_guard.py: 36 passed — 6 valid SELECT/CTE/UNION/subquery pass; 20 attacks rejected (DML/DDL, stacked statements, writable CTE, SELECT INTO, base tables, pg_catalog, information_schema, PII view w/o pii:read, pg_sleep/pg_read_file/set_config/current_setting/dblink, LIMIT ALL, garbage); LIMIT injected/capped at 200; execution on ro pool returns status counts summing to 1000; cartesian query stopped by 3 s statement_timeout → sql_timeout; agent+mock: analytics question → rows, "xóa dữ liệu" → sql_rejected. Full suite 91 passed
 
 ### P3-04 — Policy answer with required citations
 - **Objective:** Policy answer with required citations.

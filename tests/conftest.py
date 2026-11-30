@@ -46,10 +46,14 @@ def need_db(db_available):
 @pytest.fixture
 async def db_pool(need_db):
     from app.db.pool import make_pool
+    from app.db.settings import ro_database_url
 
-    pool = make_pool(max_size=3)
+    pool, ro = make_pool(max_size=3), make_pool(ro_database_url(), max_size=2)
     await pool.open()
+    await ro.open()
+    pool.ro = ro
     yield pool
+    await ro.close()
     await pool.close()
 
 
@@ -59,5 +63,5 @@ def tool_ctx(db_pool):
 
     def make(*perms: str, role: str = "ops"):
         return ToolContext("tester", role, frozenset(perms or ("order:read", "inventory:read")), "t-test",
-                           {"db": db_pool})
+                           {"db": db_pool, "ro_db": db_pool.ro})
     return make
