@@ -9,25 +9,25 @@ Internal LLM assistant for e-commerce ops staff (orders, payments, inventory, re
 > **Update this section after every task status change.** Regenerate the tables with
 > `python3 ~/.claude/skills/project-kickoff/scripts/progress.py TASKS.md`, update the task row, and append to *Update log*.
 
-**Last updated:** 2026-11-30 · **Current phase:** Phase 6 (P5-03 blocked on API key) · **Next task:** P6-01
+**Last updated:** 2026-11-30 · **Current phase:** All phases done except P5-03 (blocked: needs Claude API key) · **Next task:** P5-03
 
 | Metric | Value |
 |---|---|
 | Total tasks | 24 |
-| ✅ Done | 22 |
+| ✅ Done | 23 |
 | 🟨 Implemented, verifying | 0 |
 | 🟦 In progress | 0 |
 | ⛔ Blocked | 1 |
-| ⬜ Not started | 1 |
-| Completion (tasks) | 92% |
+| ⬜ Not started | 0 |
+| Completion (tasks) | 96% |
 | Estimated effort (total) | 73 h |
-| Estimated effort (done tasks) | 69 h |
+| Estimated effort (done tasks) | 71 h |
 | Actual effort spent | 0 h |
-| Remaining estimate | 4 h |
-| Completion (effort) | 95% |
+| Remaining estimate | 2 h |
+| Completion (effort) | 97% |
 
 ```
-Overall  [███████████████████░]  95%  (22/24 tasks, 69/73 h)
+Overall  [███████████████████░]  97%  (23/24 tasks, 71/73 h)
 ```
 
 ### By phase
@@ -40,8 +40,8 @@ Overall  [███████████████████░]  95%  (2
 | 3 | RAG, SQL, API integration | 5 | 5 | 0 | 0 | 0 | 0 | 17 | 0 | 100% |
 | 4 | Permissions & HITL | 2 | 2 | 0 | 0 | 0 | 0 | 8 | 0 | 100% |
 | 5 | LLM evaluation | 3 | 2 | 0 | 0 | 1 | 0 | 11 | 0 | 82% |
-| 6 | UI, observability, docs | 3 | 2 | 0 | 0 | 0 | 1 | 8 | 0 | 75% |
-| **Total** | | **24** | **22** | **0** | **0** | **1** | **1** | **73** | **0** | **95%** |
+| 6 | UI, observability, docs | 3 | 3 | 0 | 0 | 0 | 0 | 8 | 0 | 100% |
+| **Total** | | **24** | **23** | **0** | **0** | **1** | **0** | **73** | **0** | **97%** |
 
 ### Task tracker
 
@@ -72,7 +72,7 @@ Estimates are engineering hours including tests. *Actual* is filled in when a ta
 | P5-03 | Run eval on real Claude (when key attached) | ⛔ | 2 | — | 2026-11-30 | — | needs real key: set LLM_BASE_URL=https://api.anthropic.com + LLM_API_KEY in .env, then: uv run python -m eval.runner --judge |
 | P6-01 | Streamlit UI: chat, role switch, tool-call panel, approvals | ✅ | 4 | — | 2026-11-30 | 2026-11-30 | UI tests skip when no api container is up |
 | P6-02 | Observability: JSON logs, optional Langfuse | ✅ | 2 | — | 2026-11-30 | 2026-11-30 | Langfuse skipped (optional): JSON logs + audit-backed traces cover the demo |
-| P6-03 | README, demo script, interview talking points | ⬜ | 2 | — | — | — | |
+| P6-03 | README, demo script, interview talking points | ✅ | 2 | — | 2026-11-30 | 2026-11-30 |  |
 
 ### Update log
 
@@ -80,6 +80,7 @@ Newest first. One line per status change or backlog amendment.
 
 | Date | Task | Change | Note |
 |---|---|---|---|
+| 2026-11-30 | P6-03 | ⬜ → ✅ | README + demo + talking points |
 | 2026-11-30 | P6-01 | ⬜ → ✅ | Streamlit UI + containers |
 | 2026-11-30 | P6-02 | ⬜ → ✅ | JSON logs + traces |
 | 2026-11-30 | P5-03 | ⬜ → ⛔ | blocked: no Claude API key yet |
@@ -420,8 +421,8 @@ Newest first. One line per status change or backlog amendment.
 - **Acceptance criteria:** Fresh clone → `docker compose up` works.
 - **Test cases:** manual
 - **Estimate:** 2 h
-- **Status:** ⬜
-- **Evidence:** —
+- **Status:** ✅
+- **Evidence:** README.md: architecture diagram, quick start (verified: `docker compose up -d --build --wait` → 5 services healthy on main project; fresh isolated stack bootstrapped from empty volumes), real-Claude switch, capability→code map, retrieval + eval result tables, 7-step demo script (step 2 corrected after checking actual mock behaviour), 5 Vietnamese interview stories with numbers, limitations. Full suite with containers: 143 passed
 
 ---
 

@@ -214,9 +214,9 @@ Local: compose + mock-claude. "Real" mode: set `LLM_BASE_URL=https://api.anthrop
 
 ## 15. Open questions (resolve before the Phase 0 gate)
 1. ~~Embedding model~~ — resolved in P3-01, see D-05.
-2. UI: Streamlit enough, or Next.js to also show frontend skills?
-3. Docs language: English (current) or Vietnamese?
-4. Streaming responses needed in v1 (mock-claude would need SSE)?
+2. ~~UI~~ — Streamlit (D-07), built in P6-01.
+3. ~~Docs language~~ — English docs; README has a Vietnamese interview section.
+4. Streaming — not in v1 (open; mock-claude would need SSE).
 
 Phase 0 gate (2026-11-30): approved. Open questions 1–4 remain open; defaults until answered: e5-small vs bge-m3
 decided in P3-01, Streamlit, English docs, non-streaming v1.
