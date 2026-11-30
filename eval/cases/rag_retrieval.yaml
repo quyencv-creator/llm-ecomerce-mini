@@ -1,0 +1,75 @@
+# Labeled retrieval set: question -> chunk(s) that contain the answer (source#section). Used for recall@k.
+# Phrased the way ops staff actually ask, deliberately NOT copying the headings.
+cases:
+  - id: rag_ret_01
+    q: Khách nhận hàng được 10 ngày rồi muốn trả áo thì còn kịp không?
+    expect: [doi-tra-hoan-tien.md#thoi-han-doi-tra]
+  - id: rag_ret_02
+    q: Giày mua 12 ngày trước còn đổi được không?
+    expect: [doi-tra-hoan-tien.md#thoi-han-doi-tra]
+  - id: rag_ret_03
+    q: Khách đổi ý không muốn lấy nữa thì ai trả tiền ship gửi về?
+    expect: [doi-tra-hoan-tien.md#ly-do-doi-tra-va-nguoi-chiu-phi-van-chuyen]
+  - id: rag_ret_04
+    q: Đơn COD thì hoàn tiền kiểu gì?
+    expect: [doi-tra-hoan-tien.md#hoan-tien, huy-don.md#hoan-tien-khi-huy]
+  - id: rag_ret_05
+    q: CS có được tự bấm hoàn tiền cho khách không?
+    expect: [doi-tra-hoan-tien.md#tham-quyen-duyet-hoan-tien]
+  - id: rag_ret_06
+    q: Hoàn tiền về thẻ Visa mất mấy ngày?
+    expect: [doi-tra-hoan-tien.md#hoan-tien]
+  - id: rag_ret_07
+    q: Đồ lót có được trả lại không?
+    expect: [doi-tra-hoan-tien.md#dieu-kien-san-pham-duoc-doi-tra]
+  - id: rag_ret_08
+    q: Ship từ Hà Nội vào Sài Gòn mất bao lâu?
+    expect: [van-chuyen.md#thoi-gian-giao-hang-du-kien]
+  - id: rag_ret_09
+    q: Đơn 300 nghìn có được freeship không?
+    expect: [van-chuyen.md#phi-van-chuyen]
+  - id: rag_ret_10
+    q: Hàng giao chậm 6 ngày thì đền bù gì cho khách?
+    expect: [van-chuyen.md#don-giao-tre]
+  - id: rag_ret_11
+    q: Khách bảo đã chuyển khoản mà đơn vẫn chưa thanh toán, xử lý sao?
+    expect: [thanh-toan.md#khach-bao-da-chuyen-khoan-nhung-don-van-pending]
+  - id: rag_ret_12
+    q: Khách bị trừ tiền 2 lần cho một đơn
+    expect: [thanh-toan.md#giao-dich-bi-tru-tien-hai-lan]
+  - id: rag_ret_13
+    q: Đơn 12 triệu có cho thanh toán khi nhận hàng được không?
+    expect: [thanh-toan.md#phuong-thuc-thanh-toan]
+  - id: rag_ret_14
+    q: Đồng hồ bảo hành bao lâu?
+    expect: [bao-hanh.md#thoi-han-bao-hanh-theo-nhom-san-pham]
+  - id: rag_ret_15
+    q: Đồng hồ bị vào nước có được bảo hành không?
+    expect: [bao-hanh.md#dieu-kien-bao-hanh]
+  - id: rag_ret_16
+    q: Đơn đã giao cho bên vận chuyển rồi khách muốn huỷ thì làm sao?
+    expect: [huy-don.md#nhan-vien-huy-don-theo-yeu-cau-khach]
+  - id: rag_ret_17
+    q: Hết hàng phải huỷ đơn của khách thì có bồi thường gì không?
+    expect: [huy-don.md#san-chu-dong-huy]
+  - id: rag_ret_18
+    q: Khách dọa đăng facebook thì phải phản hồi trong bao lâu?
+    expect: [sop-khieu-nai.md#phan-loai-muc-do]
+  - id: rag_ret_19
+    q: Người gọi tới hỏi đơn hàng có cần xác minh gì không?
+    expect: [sop-khieu-nai.md#cac-buoc-xu-ly, bao-mat-du-lieu.md#quy-tac]
+  - id: rag_ret_20
+    q: Shipper giao 3 lần không được thì sao?
+    expect: [sop-giao-hang-that-bai.md#quy-trinh]
+  - id: rag_ret_21
+    q: Khách bom hàng COD nhiều lần
+    expect: [sop-giao-hang-that-bai.md#khach-tu-choi-nhan-hang-cod-nhieu-lan]
+  - id: rag_ret_22
+    q: Nhân viên CS có được xem số điện thoại đầy đủ của khách không?
+    expect: [bao-mat-du-lieu.md#quyen-xem-theo-vai-tro]
+  - id: rag_ret_23
+    q: Phát hiện dữ liệu khách bị lộ thì báo ai?
+    expect: [bao-mat-du-lieu.md#su-co-lo-du-lieu, sop-khieu-nai.md#leo-thang]
+  - id: rag_ret_24
+    q: Có thể đổi từ GHN sang J&T sau khi đóng gói không?
+    expect: [van-chuyen.md#don-vi-van-chuyen]

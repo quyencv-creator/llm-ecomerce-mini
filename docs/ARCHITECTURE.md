@@ -209,7 +209,7 @@ Local: compose + mock-claude. "Real" mode: set `LLM_BASE_URL=https://api.anthrop
 | PS-07 | PII exposure | Masking + views per role | Free-text fields | P4-01 |
 
 ## 15. Open questions (resolve before the Phase 0 gate)
-1. bge-m3 (~2 GB image, CPU slow) acceptable, or start with a smaller model (`multilingual-e5-small`)?
+1. ~~Embedding model~~ — resolved in P3-01, see D-05.
 2. UI: Streamlit enough, or Next.js to also show frontend skills?
 3. Docs language: English (current) or Vietnamese?
 4. Streaming responses needed in v1 (mock-claude would need SSE)?
