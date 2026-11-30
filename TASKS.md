@@ -9,7 +9,7 @@ Internal LLM assistant for e-commerce ops staff (orders, payments, inventory, re
 > **Update this section after every task status change.** Regenerate the tables with
 > `python3 ~/.claude/skills/project-kickoff/scripts/progress.py TASKS.md`, update the task row, and append to *Update log*.
 
-**Last updated:** 2026-11-30 · **Current phase:** Phase 5 · **Next task:** P5-01
+**Last updated:** 2026-11-30 · **Current phase:** Phase 6 (P5-03 blocked on API key) · **Next task:** P6-01
 
 | Metric | Value |
 |---|---|
@@ -17,8 +17,8 @@ Internal LLM assistant for e-commerce ops staff (orders, payments, inventory, re
 | ✅ Done | 20 |
 | 🟨 Implemented, verifying | 0 |
 | 🟦 In progress | 0 |
-| ⛔ Blocked | 0 |
-| ⬜ Not started | 4 |
+| ⛔ Blocked | 1 |
+| ⬜ Not started | 3 |
 | Completion (tasks) | 83% |
 | Estimated effort (total) | 73 h |
 | Estimated effort (done tasks) | 63 h |
@@ -39,9 +39,9 @@ Overall  [█████████████████░░░]  86%  (2
 | 2 | Agent core & tools | 4 | 4 | 0 | 0 | 0 | 0 | 11 | 0 | 100% |
 | 3 | RAG, SQL, API integration | 5 | 5 | 0 | 0 | 0 | 0 | 17 | 0 | 100% |
 | 4 | Permissions & HITL | 2 | 2 | 0 | 0 | 0 | 0 | 8 | 0 | 100% |
-| 5 | LLM evaluation | 3 | 2 | 0 | 0 | 0 | 1 | 11 | 0 | 82% |
+| 5 | LLM evaluation | 3 | 2 | 0 | 0 | 1 | 0 | 11 | 0 | 82% |
 | 6 | UI, observability, docs | 3 | 0 | 0 | 0 | 0 | 3 | 8 | 0 | 0% |
-| **Total** | | **24** | **20** | **0** | **0** | **0** | **4** | **73** | **0** | **86%** |
+| **Total** | | **24** | **20** | **0** | **0** | **1** | **3** | **73** | **0** | **86%** |
 
 ### Task tracker
 
@@ -69,7 +69,7 @@ Estimates are engineering hours including tests. *Actual* is filled in when a ta
 | P4-02 | Human-in-the-loop refund/cancel | ✅ | 4 | — | 2026-11-30 | 2026-11-30 | added cancel:approve (ops/admin) |
 | P5-01 | Golden eval cases (60+) | ✅ | 4 | — | 2026-11-30 | 2026-11-30 |  |
 | P5-02 | Eval runner, metrics, LLM judge, report | ✅ | 5 | — | 2026-11-30 | 2026-11-30 | judge (Haiku) wired, runs only on real backend |
-| P5-03 | Run eval on real Claude (when key attached) | ⬜ | 2 | — | — | — | |
+| P5-03 | Run eval on real Claude (when key attached) | ⛔ | 2 | — | 2026-11-30 | — | needs real key: set LLM_BASE_URL=https://api.anthropic.com + LLM_API_KEY in .env, then: uv run python -m eval.runner --judge |
 | P6-01 | Streamlit UI: chat, role switch, tool-call panel, approvals | ⬜ | 4 | — | — | — | |
 | P6-02 | Observability: JSON logs, optional Langfuse | ⬜ | 2 | — | — | — | |
 | P6-03 | README, demo script, interview talking points | ⬜ | 2 | — | — | — | |
@@ -80,6 +80,7 @@ Newest first. One line per status change or backlog amendment.
 
 | Date | Task | Change | Note |
 |---|---|---|---|
+| 2026-11-30 | P5-03 | ⬜ → ⛔ | blocked: no Claude API key yet |
 | 2026-11-30 | P5-02 | ⬜ → ✅ | eval runner + report |
 | 2026-11-30 | P5-01 | ⬜ → ✅ | 65 golden cases |
 | 2026-11-30 | P4-02 | ⬜ → ✅ | human-in-the-loop actions |
@@ -380,8 +381,8 @@ Newest first. One line per status change or backlog amendment.
 - **Acceptance criteria:** Report committed.
 - **Test cases:** report
 - **Estimate:** 2 h
-- **Status:** ⬜
-- **Evidence:** —
+- **Status:** ⛔
+- **Evidence:** UNVERIFIED — not run
 
 ---
 
