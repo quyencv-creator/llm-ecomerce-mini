@@ -142,3 +142,16 @@ REVOKE ALL ON ALL TABLES IN SCHEMA public FROM assistant_ro;
 GRANT USAGE ON SCHEMA public TO assistant_ro;
 GRANT SELECT ON v_orders, v_order_items, v_products, v_inventory, v_payments, v_returns, v_customers_pii
   TO assistant_ro;
+
+-- P4-01 defence in depth: run_sql for roles without pii:read does `SET LOCAL ROLE assistant_ro_nopii`, so even if
+-- the static guard were bypassed the DB itself refuses the PII view.
+DO $$
+BEGIN
+  IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'assistant_ro_nopii') THEN
+    CREATE ROLE assistant_ro_nopii NOLOGIN;
+  END IF;
+END $$;
+REVOKE ALL ON ALL TABLES IN SCHEMA public FROM assistant_ro_nopii;
+GRANT USAGE ON SCHEMA public TO assistant_ro_nopii;
+GRANT SELECT ON v_orders, v_order_items, v_products, v_inventory, v_payments, v_returns TO assistant_ro_nopii;
+GRANT assistant_ro_nopii TO assistant_ro;

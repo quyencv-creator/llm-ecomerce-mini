@@ -32,10 +32,15 @@ async def run_sql(args: RunSqlIn, ctx: ToolContext) -> dict:
     try:
         async with ctx.deps["ro_db"].connection() as conn:
             await conn.set_read_only(True)
-            cur = await conn.execute(checked.sql)
-            cols = [d.name for d in cur.description]
-            rows = [[_jsonable(v) for v in r.values()] if isinstance(r, dict) else [_jsonable(v) for v in r]
-                    for r in await cur.fetchall()]
+            async with conn.transaction():
+                if "pii:read" not in ctx.permissions:
+                    await conn.execute("SET LOCAL ROLE assistant_ro_nopii")   # DB-level PII denial (layer 1b)
+                cur = await conn.execute(checked.sql)
+                cols = [d.name for d in cur.description]
+                rows = [[_jsonable(v) for v in r.values()] if isinstance(r, dict) else [_jsonable(v) for v in r]
+                        for r in await cur.fetchall()]
+    except errors.InsufficientPrivilege:
+        raise ToolError("forbidden", "Vai trò hiện tại không được truy vấn dữ liệu này.") from None
     except errors.QueryCanceled:
         raise ToolError("sql_timeout", "Query vượt quá 3 giây, hãy thu hẹp điều kiện.") from None
     except errors.Error as e:

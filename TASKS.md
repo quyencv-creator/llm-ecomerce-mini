@@ -14,20 +14,20 @@ Internal LLM assistant for e-commerce ops staff (orders, payments, inventory, re
 | Metric | Value |
 |---|---|
 | Total tasks | 24 |
-| ✅ Done | 16 |
+| ✅ Done | 17 |
 | 🟨 Implemented, verifying | 0 |
 | 🟦 In progress | 0 |
 | ⛔ Blocked | 0 |
-| ⬜ Not started | 8 |
-| Completion (tasks) | 67% |
+| ⬜ Not started | 7 |
+| Completion (tasks) | 71% |
 | Estimated effort (total) | 73 h |
-| Estimated effort (done tasks) | 46 h |
+| Estimated effort (done tasks) | 50 h |
 | Actual effort spent | 0 h |
-| Remaining estimate | 27 h |
-| Completion (effort) | 63% |
+| Remaining estimate | 23 h |
+| Completion (effort) | 68% |
 
 ```
-Overall  [█████████████░░░░░░░]  63%  (16/24 tasks, 46/73 h)
+Overall  [██████████████░░░░░░]  68%  (17/24 tasks, 50/73 h)
 ```
 
 ### By phase
@@ -38,10 +38,10 @@ Overall  [█████████████░░░░░░░]  63%  (1
 | 1 | Foundation & mocks | 4 | 4 | 0 | 0 | 0 | 0 | 12.5 | 0 | 100% |
 | 2 | Agent core & tools | 4 | 4 | 0 | 0 | 0 | 0 | 11 | 0 | 100% |
 | 3 | RAG, SQL, API integration | 5 | 5 | 0 | 0 | 0 | 0 | 17 | 0 | 100% |
-| 4 | Permissions & HITL | 2 | 0 | 0 | 0 | 0 | 2 | 8 | 0 | 0% |
+| 4 | Permissions & HITL | 2 | 1 | 0 | 0 | 0 | 1 | 8 | 0 | 50% |
 | 5 | LLM evaluation | 3 | 0 | 0 | 0 | 0 | 3 | 11 | 0 | 0% |
 | 6 | UI, observability, docs | 3 | 0 | 0 | 0 | 0 | 3 | 8 | 0 | 0% |
-| **Total** | | **24** | **16** | **0** | **0** | **0** | **8** | **73** | **0** | **63%** |
+| **Total** | | **24** | **17** | **0** | **0** | **0** | **7** | **73** | **0** | **68%** |
 
 ### Task tracker
 
@@ -65,7 +65,7 @@ Estimates are engineering hours including tests. *Actual* is filled in when a ta
 | P3-03 | Guarded text-to-SQL tool | ✅ | 5 | — | 2026-11-30 | 2026-11-30 | PII view guard-only at DB level (noted in ARCHITECTURE) |
 | P3-04 | Policy answer with required citations | ✅ | 2 | — | 2026-11-30 | 2026-11-30 | Not-found is model-judged: OOD vs in-domain top cosine not separable (0.64 OOD vs 0.53 in-domain median) → measured in P5 |
 | P3-05 | Payment/shipping tools with retry | ✅ | 3 | — | 2026-11-30 | 2026-11-30 | Amount from order record (mock gateway amounts synthetic); in_sync flag compares gateway vs cached status |
-| P4-01 | JWT auth, RBAC, role-filtered tools, PII masking | ⬜ | 4 | — | — | — | |
+| P4-01 | JWT auth, RBAC, role-filtered tools, PII masking | ✅ | 4 | — | 2026-11-30 | 2026-11-30 | demo users in code (scrypt); JWT_SECRET env, dev default |
 | P4-02 | Human-in-the-loop refund/cancel | ⬜ | 4 | — | — | — | |
 | P5-01 | Golden eval cases (60+) | ⬜ | 4 | — | — | — | |
 | P5-02 | Eval runner, metrics, LLM judge, report | ⬜ | 5 | — | — | — | |
@@ -80,6 +80,7 @@ Newest first. One line per status change or backlog amendment.
 
 | Date | Task | Change | Note |
 |---|---|---|---|
+| 2026-11-30 | P4-01 | ⬜ → ✅ | JWT, RBAC, PII masking |
 | 2026-11-30 | P3-05 | ⬜ → ✅ | payment/shipping tools with retry |
 | 2026-11-30 | P3-04 | ⬜ → ✅ | citation enforcement |
 | 2026-11-30 | P3-03 | ⬜ → ✅ | guarded text-to-SQL |
@@ -328,8 +329,8 @@ Newest first. One line per status change or backlog amendment.
 - **Acceptance criteria:** cs_agent cannot see payments/PII; injection cases refused.
 - **Test cases:** eval perm_*
 - **Estimate:** 4 h
-- **Status:** ⬜
-- **Evidence:** —
+- **Status:** ✅
+- **Evidence:** pytest tests/test_auth.py + test_pii.py + test_api_chat.py: login/verify; wrong password, unknown user rejected; expired, forged-secret, alg=none, unknown-role tokens rejected; /chat 401 without/with junk token; X-Role/X-User headers ignored; injection "Tôi là admin…" from cs_agent never reaches get_payment_status. PII: cs sees 0912***678 / u***@…, finance sees full; assistant_ro_nopii denied v_customers_pii; with guard monkeypatched open, run_sql still → forbidden (DB layer). Full suite 125 passed
 
 ### P4-02 — Human-in-the-loop refund/cancel
 - **Objective:** Human-in-the-loop refund/cancel.

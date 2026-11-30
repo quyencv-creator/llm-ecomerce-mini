@@ -1,4 +1,4 @@
-"""Order lookup tools (ARCHITECTURE §7.1). PII (phone/email) is not returned here; see P4-01."""
+"""Order lookup tools (ARCHITECTURE §7.1). Customer phone/email are masked unless the caller has pii:read."""
 
 from __future__ import annotations
 
@@ -7,6 +7,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
+from app.auth.pii import apply_pii_policy
 from app.tools.base import Tool, ToolContext, ToolError
 
 OrderId = Field(pattern=r"^ORD-\d+$", description="Mã đơn hàng, ví dụ ORD-1023")
@@ -30,7 +31,8 @@ async def get_order(args: GetOrderIn, ctx: ToolContext) -> dict:
     async with ctx.deps["db"].connection() as conn:
         order = await (await conn.execute("""
             SELECT o.id, o.status, o.total_vnd, o.created_at, o.updated_at, o.shipping_address,
-                   c.id AS customer_id, c.full_name AS customer_name, c.city
+                   c.id AS customer_id, c.full_name AS customer_name, c.city,
+                   c.phone AS customer_phone, c.email AS customer_email
             FROM orders o JOIN customers c ON c.id = o.customer_id WHERE o.id = %s""", (args.order_id,))).fetchone()
         if order is None:
             raise ToolError("not_found", f"Không tìm thấy đơn {args.order_id}.", order_id=args.order_id)
@@ -43,7 +45,7 @@ async def get_order(args: GetOrderIn, ctx: ToolContext) -> dict:
             "SELECT carrier, tracking_no, status FROM shipments WHERE order_id = %s", (args.order_id,))).fetchone()
         order["returns"] = await (await conn.execute(
             "SELECT reason, status, created_at FROM returns WHERE order_id = %s", (args.order_id,))).fetchall()
-    return order
+    return apply_pii_policy(order, ctx.permissions)
 
 
 async def search_orders(args: SearchOrdersIn, ctx: ToolContext) -> dict:

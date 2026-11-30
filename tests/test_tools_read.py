@@ -27,7 +27,7 @@ async def test_get_order_matches_db(tool_ctx):
     assert d["status"] == status and d["total_vnd"] == total
     assert sum(i["qty"] * i["unit_price_vnd"] for i in d["items"]) == total
     assert d["payment"]["status"] in {"pending", "succeeded", "failed", "refunded"}
-    assert "phone" not in out.as_content() and "email" not in out.as_content()     # no PII yet (P4-01)
+    assert d["pii_masked"] and "***" in d["customer_phone"]                        # ops: masked (P4-01)
 
 
 @pytest.mark.parametrize("args,error", [

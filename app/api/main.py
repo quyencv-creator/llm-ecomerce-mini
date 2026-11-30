@@ -1,6 +1,6 @@
 """HTTP API (ARCHITECTURE §4). Run: uv run uvicorn app.api.main:app --reload
 
-Identity: until P4-01 (JWT) the caller is taken from dev headers X-User / X-Role. Never from chat text.
+Identity: `Authorization: Bearer <JWT>` from POST /auth/login. Role comes only from the signed token (§11).
 """
 
 import json
@@ -10,12 +10,14 @@ from contextlib import asynccontextmanager
 from typing import Annotated, Any
 
 from anthropic import APIError
-from fastapi import Depends, FastAPI, Header, HTTPException, Request
+from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel, Field
 
 from app.agent.citations import enforce
 from app.agent.llm_client import LLM, LLMClient
 from app.agent.loop import ToolStep, run_agent
+from app.auth.jwt import AuthError, authenticate, issue_token, verify_token
 from app.auth.roles import ROLE_PERMISSIONS
 from app.db.pool import make_pool
 from app.db.settings import ro_database_url
@@ -24,6 +26,19 @@ from app.tools.base import Registry, ToolContext
 from app.tools.registry import default_registry
 
 log = logging.getLogger("api")
+
+
+class LoginIn(BaseModel):
+    username: str = Field(max_length=64)
+    password: str = Field(max_length=128)
+
+
+class TokenOut(BaseModel):
+    access_token: str
+    token_type: str = "bearer"
+    username: str
+    role: str
+    permissions: list[str]
 
 
 class ChatIn(BaseModel):
@@ -77,11 +92,17 @@ def create_app(llm: LLM | None = None, registry: Registry | None = None) -> Fast
 
     app = FastAPI(title="AI E-commerce Operations Assistant", lifespan=lifespan)
 
-    def current_user(request: Request, x_user: str = Header(default="demo"),
-                     x_role: str = Header(default="cs_agent")) -> ToolContext:
-        if x_role not in ROLE_PERMISSIONS:
-            raise HTTPException(403, f"unknown role '{x_role}'")
-        return ToolContext(x_user, x_role, ROLE_PERMISSIONS[x_role], uuid.uuid4().hex[:16],
+    bearer = HTTPBearer(auto_error=False)
+
+    def current_user(request: Request,
+                     cred: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer)]) -> ToolContext:
+        if cred is None:
+            raise HTTPException(401, "missing bearer token", headers={"WWW-Authenticate": "Bearer"})
+        try:
+            username, role = verify_token(cred.credentials)
+        except AuthError as e:
+            raise HTTPException(401, f"invalid token: {e}", headers={"WWW-Authenticate": "Bearer"}) from None
+        return ToolContext(username, role, ROLE_PERMISSIONS[role], uuid.uuid4().hex[:16],
                            {"db": request.app.state.pool, "ro_db": request.app.state.ro_pool,
                             "ext": request.app.state.ext})
 
@@ -92,6 +113,15 @@ def create_app(llm: LLM | None = None, registry: Registry | None = None) -> Fast
                 "VALUES (%s, %s, %s, %s, %s, %s, %s)",
                 (ctx.trace_id, ctx.username, ctx.role, step.name, json.dumps(step.input, ensure_ascii=False),
                  step.allowed, step.latency_ms))
+
+    @app.post("/auth/login", response_model=TokenOut)
+    async def login(body: LoginIn) -> TokenOut:
+        try:
+            user = authenticate(body.username, body.password)
+        except AuthError:
+            raise HTTPException(401, "invalid credentials") from None
+        return TokenOut(access_token=issue_token(user), username=user.username, role=user.role,
+                        permissions=sorted(ROLE_PERMISSIONS[user.role]))
 
     @app.get("/health")
     async def health(request: Request) -> dict:

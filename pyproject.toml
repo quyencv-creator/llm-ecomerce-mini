@@ -16,6 +16,7 @@ dependencies = [
   "fastembed>=0.9.1",
   "sqlglot>=30.35.0",
   "tenacity>=9.2.1",
+  "pyjwt>=2.15.1",
 ]
 
 [dependency-groups]
