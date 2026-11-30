@@ -9,25 +9,25 @@ Internal LLM assistant for e-commerce ops staff (orders, payments, inventory, re
 > **Update this section after every task status change.** Regenerate the tables with
 > `python3 ~/.claude/skills/project-kickoff/scripts/progress.py TASKS.md`, update the task row, and append to *Update log*.
 
-**Last updated:** 2026-11-30 · **Current phase:** Phase 1 · **Next task:** P1-01
+**Last updated:** 2026-11-30 · **Current phase:** Phase 2 · **Next task:** P2-01
 
 | Metric | Value |
 |---|---|
 | Total tasks | 24 |
-| ✅ Done | 6 |
+| ✅ Done | 7 |
 | 🟨 Implemented, verifying | 0 |
 | 🟦 In progress | 0 |
 | ⛔ Blocked | 0 |
-| ⬜ Not started | 18 |
-| Completion (tasks) | 25% |
+| ⬜ Not started | 17 |
+| Completion (tasks) | 29% |
 | Estimated effort (total) | 73 h |
-| Estimated effort (done tasks) | 15.5 h |
+| Estimated effort (done tasks) | 18 h |
 | Actual effort spent | 0 h |
-| Remaining estimate | 57.5 h |
-| Completion (effort) | 21% |
+| Remaining estimate | 55 h |
+| Completion (effort) | 25% |
 
 ```
-Overall  [████░░░░░░░░░░░░░░░░]  21%  (6/24 tasks, 15.5/73 h)
+Overall  [█████░░░░░░░░░░░░░░░]  25%  (7/24 tasks, 18/73 h)
 ```
 
 ### By phase
@@ -35,13 +35,13 @@ Overall  [████░░░░░░░░░░░░░░░░]  21%  (6
 | Phase | Theme | Tasks | ✅ | 🟨 | 🟦 | ⛔ | ⬜ | Est (h) | Actual (h) | Progress |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 0 | Requirements & architecture | 3 | 3 | 0 | 0 | 0 | 0 | 5.5 | 0 | 100% |
-| 1 | Foundation & mocks | 4 | 3 | 0 | 0 | 0 | 1 | 12.5 | 0 | 80% |
+| 1 | Foundation & mocks | 4 | 4 | 0 | 0 | 0 | 0 | 12.5 | 0 | 100% |
 | 2 | Agent core & tools | 4 | 0 | 0 | 0 | 0 | 4 | 11 | 0 | 0% |
 | 3 | RAG, SQL, API integration | 5 | 0 | 0 | 0 | 0 | 5 | 17 | 0 | 0% |
 | 4 | Permissions & HITL | 2 | 0 | 0 | 0 | 0 | 2 | 8 | 0 | 0% |
 | 5 | LLM evaluation | 3 | 0 | 0 | 0 | 0 | 3 | 11 | 0 | 0% |
 | 6 | UI, observability, docs | 3 | 0 | 0 | 0 | 0 | 3 | 8 | 0 | 0% |
-| **Total** | | **24** | **6** | **0** | **0** | **0** | **18** | **73** | **0** | **21%** |
+| **Total** | | **24** | **7** | **0** | **0** | **0** | **17** | **73** | **0** | **25%** |
 
 ### Task tracker
 
@@ -55,7 +55,7 @@ Estimates are engineering hours including tests. *Actual* is filled in when a ta
 | P1-01 | Repo tooling: uv, ruff, pytest, compose skeleton, .env.example | ✅ | 2 | — | 2026-11-30 | 2026-11-30 | port 5433: 5432 taken on host |
 | P1-02 | Mock Claude API container | ✅ | 4 | — | 2026-11-30 | 2026-11-30 | SDK 2.x uses Bearer auth + httpx2; mock accepts both |
 | P1-03 | DB schema, migrations, Faker seed | ✅ | 4 | — | 2026-11-30 | 2026-11-30 | PII view granted; per-role column whitelist enforced in P3-03 |
-| P1-04 | Mock external payment/shipping APIs | ⬜ | 2.5 | — | — | — | |
+| P1-04 | Mock external payment/shipping APIs | ✅ | 2.5 | — | 2026-11-30 | 2026-11-30 | runtime chaos via POST /admin/config; mock amounts not tied to DB totals (reconcile in P3-05) |
 | P2-01 | LLM client wrapper | ⬜ | 1.5 | — | — | — | |
 | P2-02 | Agent tool-use loop | ⬜ | 4 | — | — | — | |
 | P2-03 | Read tools: orders, inventory | ⬜ | 3 | — | — | — | |
@@ -80,6 +80,7 @@ Newest first. One line per status change or backlog amendment.
 
 | Date | Task | Change | Note |
 |---|---|---|---|
+| 2026-11-30 | P1-04 | ⬜ → ✅ | mock payment/shipping APIs |
 | 2026-11-30 | P1-03 | ⬜ → ✅ | schema, ro role, Faker seed |
 | 2026-11-30 | P1-02 | ⬜ → ✅ | mock Claude API |
 | 2026-11-30 | P1-01 | ⬜ → ✅ | tooling + compose skeleton |
@@ -196,8 +197,8 @@ Newest first. One line per status change or backlog amendment.
 - **Acceptance criteria:** Error rate observable over 100 calls ±10%.
 - **Test cases:** pytest test_mock_ext.py
 - **Estimate:** 2.5 h
-- **Status:** ⬜
-- **Evidence:** —
+- **Status:** ✅
+- **Evidence:** pytest tests/test_mock_ext.py: 7 passed (error_rate 0.3 over 200 calls within ±0.1; latency 300 ms; refund idempotent; unknown order 404). Full stack `docker compose up --wait`: postgres, mock-claude, mock-ext all healthy; curl payments 200 in 0.10 s; error_rate=1 → 503 upstream_unavailable
 
 ---
 
