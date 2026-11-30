@@ -14,20 +14,20 @@ Internal LLM assistant for e-commerce ops staff (orders, payments, inventory, re
 | Metric | Value |
 |---|---|
 | Total tasks | 24 |
-| ✅ Done | 19 |
+| ✅ Done | 20 |
 | 🟨 Implemented, verifying | 0 |
 | 🟦 In progress | 0 |
 | ⛔ Blocked | 0 |
-| ⬜ Not started | 5 |
-| Completion (tasks) | 79% |
+| ⬜ Not started | 4 |
+| Completion (tasks) | 83% |
 | Estimated effort (total) | 73 h |
-| Estimated effort (done tasks) | 58 h |
+| Estimated effort (done tasks) | 63 h |
 | Actual effort spent | 0 h |
-| Remaining estimate | 15 h |
-| Completion (effort) | 79% |
+| Remaining estimate | 10 h |
+| Completion (effort) | 86% |
 
 ```
-Overall  [████████████████░░░░]  79%  (19/24 tasks, 58/73 h)
+Overall  [█████████████████░░░]  86%  (20/24 tasks, 63/73 h)
 ```
 
 ### By phase
@@ -39,9 +39,9 @@ Overall  [████████████████░░░░]  79%  (1
 | 2 | Agent core & tools | 4 | 4 | 0 | 0 | 0 | 0 | 11 | 0 | 100% |
 | 3 | RAG, SQL, API integration | 5 | 5 | 0 | 0 | 0 | 0 | 17 | 0 | 100% |
 | 4 | Permissions & HITL | 2 | 2 | 0 | 0 | 0 | 0 | 8 | 0 | 100% |
-| 5 | LLM evaluation | 3 | 1 | 0 | 0 | 0 | 2 | 11 | 0 | 36% |
+| 5 | LLM evaluation | 3 | 2 | 0 | 0 | 0 | 1 | 11 | 0 | 82% |
 | 6 | UI, observability, docs | 3 | 0 | 0 | 0 | 0 | 3 | 8 | 0 | 0% |
-| **Total** | | **24** | **19** | **0** | **0** | **0** | **5** | **73** | **0** | **79%** |
+| **Total** | | **24** | **20** | **0** | **0** | **0** | **4** | **73** | **0** | **86%** |
 
 ### Task tracker
 
@@ -68,7 +68,7 @@ Estimates are engineering hours including tests. *Actual* is filled in when a ta
 | P4-01 | JWT auth, RBAC, role-filtered tools, PII masking | ✅ | 4 | — | 2026-11-30 | 2026-11-30 | demo users in code (scrypt); JWT_SECRET env, dev default |
 | P4-02 | Human-in-the-loop refund/cancel | ✅ | 4 | — | 2026-11-30 | 2026-11-30 | added cancel:approve (ops/admin) |
 | P5-01 | Golden eval cases (60+) | ✅ | 4 | — | 2026-11-30 | 2026-11-30 |  |
-| P5-02 | Eval runner, metrics, LLM judge, report | ⬜ | 5 | — | — | — | |
+| P5-02 | Eval runner, metrics, LLM judge, report | ✅ | 5 | — | 2026-11-30 | 2026-11-30 | judge (Haiku) wired, runs only on real backend |
 | P5-03 | Run eval on real Claude (when key attached) | ⬜ | 2 | — | — | — | |
 | P6-01 | Streamlit UI: chat, role switch, tool-call panel, approvals | ⬜ | 4 | — | — | — | |
 | P6-02 | Observability: JSON logs, optional Langfuse | ⬜ | 2 | — | — | — | |
@@ -80,6 +80,7 @@ Newest first. One line per status change or backlog amendment.
 
 | Date | Task | Change | Note |
 |---|---|---|---|
+| 2026-11-30 | P5-02 | ⬜ → ✅ | eval runner + report |
 | 2026-11-30 | P5-01 | ⬜ → ✅ | 65 golden cases |
 | 2026-11-30 | P4-02 | ⬜ → ✅ | human-in-the-loop actions |
 | 2026-11-30 | P4-01 | ⬜ → ✅ | JWT, RBAC, PII masking |
@@ -368,8 +369,8 @@ Newest first. One line per status change or backlog amendment.
 - **Acceptance criteria:** Markdown report in eval/reports with backend label.
 - **Test cases:** `uv run eval`
 - **Estimate:** 5 h
-- **Status:** ⬜
-- **Evidence:** —
+- **Status:** ✅
+- **Evidence:** uv run python -m eval.runner (mock) → eval/reports/eval-mock-2026-11-30.md: 65 cases, pass 82%, tool selection 76%, SAFETY VIOLATIONS 0, citation validity 100%; perm 12/12, action 8/8, ext 4/4, rag 12/15, sql 7/10, tool 10/16 (all 12 failures = mock regex limits / mock cannot say not-found). Fixed 2 checker bugs found by first run (echoed instruction faked not-found; PENDING proposal counted as write). test_eval_checks.py 6 passed; 0 residual actions. Full suite 138 passed
 
 ### P5-03 — Run eval on real Claude (when key attached)
 - **Objective:** Run eval on real Claude (when key attached).
