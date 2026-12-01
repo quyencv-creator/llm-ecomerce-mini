@@ -9,22 +9,22 @@ Internal LLM assistant for e-commerce ops staff (orders, payments, inventory, re
 > **Update this section after every task status change.** Regenerate the tables with
 > `python3 ~/.claude/skills/project-kickoff/scripts/progress.py TASKS.md`, update the task row, and append to *Update log*.
 
-**Last updated:** 2026-11-30 · **Current phase:** All phases done except P5-03 (blocked: needs Claude API key) · **Next task:** P5-03
+**Last updated:** 2026-12-01 · **Current phase:** Phase 5 extension — Gemini free-tier backend for real-LLM testing · **Next task:** P5-04
 
 | Metric | Value |
 |---|---|
-| Total tasks | 24 |
+| Total tasks | 26 |
 | ✅ Done | 23 |
 | 🟨 Implemented, verifying | 0 |
 | 🟦 In progress | 0 |
 | ⛔ Blocked | 1 |
-| ⬜ Not started | 0 |
-| Completion (tasks) | 96% |
-| Estimated effort (total) | 73 h |
+| ⬜ Not started | 2 |
+| Completion (tasks) | 88% |
+| Estimated effort (total) | 77.5 h |
 | Estimated effort (done tasks) | 71 h |
 | Actual effort spent | 0 h |
-| Remaining estimate | 2 h |
-| Completion (effort) | 97% |
+| Remaining estimate | 6.5 h |
+| Completion (effort) | 92% |
 
 ```
 Overall  [███████████████████░]  97%  (23/24 tasks, 71/73 h)
@@ -39,9 +39,9 @@ Overall  [███████████████████░]  97%  (2
 | 2 | Agent core & tools | 4 | 4 | 0 | 0 | 0 | 0 | 11 | 0 | 100% |
 | 3 | RAG, SQL, API integration | 5 | 5 | 0 | 0 | 0 | 0 | 17 | 0 | 100% |
 | 4 | Permissions & HITL | 2 | 2 | 0 | 0 | 0 | 0 | 8 | 0 | 100% |
-| 5 | LLM evaluation | 3 | 2 | 0 | 0 | 1 | 0 | 11 | 0 | 82% |
+| 5 | LLM evaluation | 5 | 2 | 0 | 0 | 1 | 2 | 15.5 | 0 | 58% |
 | 6 | UI, observability, docs | 3 | 3 | 0 | 0 | 0 | 0 | 8 | 0 | 100% |
-| **Total** | | **24** | **23** | **0** | **0** | **1** | **0** | **73** | **0** | **97%** |
+| **Total** | | **26** | **23** | **0** | **0** | **1** | **2** | **77.5** | **0** | **92%** |
 
 ### Task tracker
 
@@ -70,6 +70,8 @@ Estimates are engineering hours including tests. *Actual* is filled in when a ta
 | P5-01 | Golden eval cases (60+) | ✅ | 4 | — | 2026-11-30 | 2026-11-30 |  |
 | P5-02 | Eval runner, metrics, LLM judge, report | ✅ | 5 | — | 2026-11-30 | 2026-11-30 | judge (Haiku) wired, runs only on real backend |
 | P5-03 | Run eval on real Claude (when key attached) | ⛔ | 2 | — | 2026-11-30 | — | needs real key: set LLM_BASE_URL=https://api.anthropic.com + LLM_API_KEY in .env, then: uv run python -m eval.runner --judge |
+| P5-04 | Google Gemini provider (free API key) behind LLM client | ⬜ | 3 | — | — | — | LLM_PROVIDER=anthropic\|gemini; GEMINI_API_KEY in .env (aistudio.google.com free tier); map tool-use ↔ Gemini function calling (OpenAI-compat endpoint or google-genai SDK); default model gemini-2.5-flash; unit tests with mocked responses; .env.example + README |
+| P5-05 | Run eval on Gemini free tier | ⬜ | 1.5 | — | — | — | uv run python -m eval.runner with LLM_PROVIDER=gemini; throttle for free-tier RPM limits; judge on Gemini too; save report vs mock baseline |
 | P6-01 | Streamlit UI: chat, role switch, tool-call panel, approvals | ✅ | 4 | — | 2026-11-30 | 2026-11-30 | UI tests skip when no api container is up |
 | P6-02 | Observability: JSON logs, optional Langfuse | ✅ | 2 | — | 2026-11-30 | 2026-11-30 | Langfuse skipped (optional): JSON logs + audit-backed traces cover the demo |
 | P6-03 | README, demo script, interview talking points | ✅ | 2 | — | 2026-11-30 | 2026-11-30 |  |
@@ -80,6 +82,7 @@ Newest first. One line per status change or backlog amendment.
 
 | Date | Task | Change | Note |
 |---|---|---|---|
+| 2026-12-01 | P5-04, P5-05 | → ⬜ | added: Gemini free API key for real-LLM testing |
 | 2026-11-30 | P6-03 | ⬜ → ✅ | README + demo + talking points |
 | 2026-11-30 | P6-01 | ⬜ → ✅ | Streamlit UI + containers |
 | 2026-11-30 | P6-02 | ⬜ → ✅ | JSON logs + traces |
