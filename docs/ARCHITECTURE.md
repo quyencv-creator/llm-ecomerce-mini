@@ -44,7 +44,7 @@ Docker Compose services: `postgres`, `mock-claude`, `mock-ext`, `api`, `ui`; `la
 ```
 app/
   api/          FastAPI routes (chat, approvals, auth)        -> depends on agent, auth
-  agent/        loop.py, prompts.py, llm_client.py            -> depends on tools
+  agent/        loop.py, prompts.py, llm_client.py, gemini_client.py -> depends on tools
   tools/        orders.py, payments.py, inventory.py,
                 sql_query.py, policy_search.py, actions.py    -> depends on db, rag, ext, auth
   auth/         roles.py, jwt.py, pii.py                       -> no internal deps
@@ -185,6 +185,7 @@ role; prompt-injection test cases in eval; secrets only via `.env` (git-ignored)
 ## 12. Local vs production
 Local: compose + mock-claude. "Real" mode: set `LLM_BASE_URL=https://api.anthropic.com`,
 `LLM_API_KEY`, `LLM_MODEL=claude-sonnet-5-5`. No other change.
+Gemini: `LLM_PROVIDER=gemini` + `GEMINI_API_KEY`.
 
 ## 13. Key decisions
 
@@ -198,6 +199,7 @@ Local: compose + mock-claude. "Real" mode: set `LLM_BASE_URL=https://api.anthrop
 | D-06 | Permissions in tool layer + role-filtered tool list | Prompt-only rules | LLM is not a security boundary | ACCEPTED |
 | D-07 | Streamlit UI | Next.js | Fast; focus is backend/AI | ACCEPTED |
 | D-09 | App reads `LLM_BASE_URL`/`LLM_API_KEY`, not `ANTHROPIC_*` | SDK defaults | Shell-exported `ANTHROPIC_BASE_URL` silently sent dev traffic to the real API (found in P2-04) | ACCEPTED |
+| D-10 | Gemini via its OpenAI-compatible endpoint, converted at the client edge | google-genai SDK | No new dependency; agent loop unchanged | ACCEPTED (mock-tested; real run in P5-05) |
 | D-08 | Golden YAML + pytest eval, Haiku as judge | Ragas only | Transparent metrics; Ragas optional add-on | ACCEPTED |
 
 ## 14. Problems and risks

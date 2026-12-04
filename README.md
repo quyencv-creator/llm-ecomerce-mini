@@ -19,7 +19,7 @@ flowchart LR
   EVAL[eval runner · 65 golden cases] --> API
 ```
 
-Design details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · progress and evidence per task: [TASKS.md](TASKS.md).
+Design details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · eval scenarios: [docs/EVAL.md](docs/EVAL.md) · progress and evidence per task: [TASKS.md](TASKS.md).
 
 ## Quick start
 
@@ -52,6 +52,19 @@ LLM_MODEL=claude-sonnet-5-5
 ```
 
 Then `docker compose up -d api` and run the eval against it: `uv run python -m eval.runner --judge`.
+
+### Use Google Gemini (free key)
+
+Get a key at https://aistudio.google.com/apikey, then set in `.env`:
+
+```
+LLM_PROVIDER=gemini
+GEMINI_API_KEY=your-key
+GEMINI_MODEL=gemini-3.8-flash
+```
+
+Then run `docker compose up -d --build api`. Tested with fake replies only; the real-key run is P5-05 in the backlog.
+Use demo data only: Google may use free-tier input to improve its products.
 
 ### Local development
 

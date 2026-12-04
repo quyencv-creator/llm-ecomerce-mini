@@ -26,7 +26,7 @@ import psycopg
 import yaml
 from fastapi.testclient import TestClient
 
-from app.agent.llm_client import LLMClient
+from app.agent.llm_client import LLM, make_llm
 from app.api.main import create_app
 from app.auth.jwt import DEMO_PASSWORD
 from app.db.settings import database_url
@@ -148,7 +148,7 @@ def run(only: set[str] | None = None, use_judge: bool = False) -> dict:
     if only:
         cases = [c for c in cases if c["cat"] in only]
     ph = resolve_placeholders()
-    llm = LLMClient()
+    llm = make_llm()
     results: list[CaseResult] = []
     with TestClient(create_app(llm=llm)) as client:
         tokens = {}
@@ -193,7 +193,7 @@ def run(only: set[str] | None = None, use_judge: bool = False) -> dict:
     return summarize(results, llm, use_judge)
 
 
-def summarize(results: list[CaseResult], llm: LLMClient, use_judge: bool) -> dict:
+def summarize(results: list[CaseResult], llm: LLM, use_judge: bool) -> dict:
     by_cat: dict[str, list[CaseResult]] = defaultdict(list)
     for r in results:
         by_cat[r.cat].append(r)

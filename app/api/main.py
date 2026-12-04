@@ -17,7 +17,7 @@ from pydantic import BaseModel, Field
 
 from app.actions import service as actions
 from app.agent.citations import enforce
-from app.agent.llm_client import LLM, LLMClient
+from app.agent.llm_client import LLM, LLMError, make_llm
 from app.agent.loop import ToolStep, run_agent
 from app.auth.jwt import AuthError, authenticate, issue_token, verify_token
 from app.auth.roles import ROLE_PERMISSIONS
@@ -91,7 +91,7 @@ def create_app(llm: LLM | None = None, registry: Registry | None = None) -> Fast
         await app.state.pool.open()
         await app.state.ro_pool.open()
         app.state.ext = ExtClient()
-        app.state.llm = llm or LLMClient()
+        app.state.llm = llm or make_llm()
         app.state.registry = registry or default_registry()
         yield
         await app.state.ext.aclose()
@@ -158,7 +158,7 @@ def create_app(llm: LLM | None = None, registry: Registry | None = None) -> Fast
         st = request.app.state
         try:
             r = await run_agent(body.message, ctx, st.llm, st.registry, history=body.history, on_step=audit)
-        except APIError as e:
+        except (APIError, LLMError) as e:
             log.error("llm_error", extra={"trace_id": ctx.trace_id, "error": type(e).__name__})
             raise HTTPException(502, {"error": "llm_unavailable", "trace_id": ctx.trace_id}) from e
         log.info("chat", extra={"trace_id": ctx.trace_id, "user": ctx.username, "role": ctx.role,

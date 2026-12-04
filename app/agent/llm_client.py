@@ -21,6 +21,10 @@ import app.db.settings  # noqa: F401  (loads .env)
 log = logging.getLogger("llm")
 
 
+class LLMError(Exception):
+    """The LLM backend failed or is misconfigured (non-Anthropic providers)."""
+
+
 class LLM(Protocol):
     model: str
 
@@ -61,3 +65,14 @@ class LLMClient:
         log.info("llm_call", extra={"backend": self.backend, "model": self.model, "stop": msg.stop_reason,
                                     **self.last.__dict__})
         return msg
+
+
+def make_llm(model: str | None = None) -> LLM:
+    """Pick the provider from LLM_PROVIDER: anthropic (default, also the mock) or gemini."""
+    provider = (os.getenv("LLM_PROVIDER") or "anthropic").lower()
+    if provider == "anthropic":
+        return LLMClient(model=model)
+    if provider == "gemini":
+        from app.agent.gemini_client import GeminiClient
+        return GeminiClient(model=model)
+    raise LLMError(f"unknown LLM_PROVIDER '{provider}' (use anthropic or gemini)")

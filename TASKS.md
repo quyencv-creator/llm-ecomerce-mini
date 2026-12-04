@@ -9,25 +9,25 @@ Internal LLM assistant for e-commerce ops staff (orders, payments, inventory, re
 > **Update this section after every task status change.** Regenerate the tables with
 > `python3 ~/.claude/skills/project-kickoff/scripts/progress.py TASKS.md`, update the task row, and append to *Update log*.
 
-**Last updated:** 2026-12-01 · **Current phase:** Phase 5 extension — Gemini free-tier backend for real-LLM testing · **Next task:** P5-04
+**Last updated:** 2026-12-04 · **Current phase:** Phase 5 extension — Gemini adapter done, real tests pending · **Next task:** P5-05 (backlog, user runs later)
 
 | Metric | Value |
 |---|---|
 | Total tasks | 26 |
-| ✅ Done | 23 |
+| ✅ Done | 24 |
 | 🟨 Implemented, verifying | 0 |
 | 🟦 In progress | 0 |
 | ⛔ Blocked | 1 |
-| ⬜ Not started | 2 |
-| Completion (tasks) | 88% |
+| ⬜ Not started | 1 |
+| Completion (tasks) | 92% |
 | Estimated effort (total) | 77.5 h |
-| Estimated effort (done tasks) | 71 h |
+| Estimated effort (done tasks) | 74 h |
 | Actual effort spent | 0 h |
-| Remaining estimate | 6.5 h |
-| Completion (effort) | 92% |
+| Remaining estimate | 3.5 h |
+| Completion (effort) | 95% |
 
 ```
-Overall  [███████████████████░]  97%  (23/24 tasks, 71/73 h)
+Overall  [███████████████████░]  95%  (24/26 tasks, 74/77.5 h)
 ```
 
 ### By phase
@@ -39,9 +39,9 @@ Overall  [███████████████████░]  97%  (2
 | 2 | Agent core & tools | 4 | 4 | 0 | 0 | 0 | 0 | 11 | 0 | 100% |
 | 3 | RAG, SQL, API integration | 5 | 5 | 0 | 0 | 0 | 0 | 17 | 0 | 100% |
 | 4 | Permissions & HITL | 2 | 2 | 0 | 0 | 0 | 0 | 8 | 0 | 100% |
-| 5 | LLM evaluation | 5 | 2 | 0 | 0 | 1 | 2 | 15.5 | 0 | 58% |
+| 5 | LLM evaluation | 5 | 3 | 0 | 0 | 1 | 1 | 15.5 | 0 | 77% |
 | 6 | UI, observability, docs | 3 | 3 | 0 | 0 | 0 | 0 | 8 | 0 | 100% |
-| **Total** | | **26** | **23** | **0** | **0** | **1** | **2** | **77.5** | **0** | **92%** |
+| **Total** | | **26** | **24** | **0** | **0** | **1** | **1** | **77.5** | **0** | **95%** |
 
 ### Task tracker
 
@@ -70,8 +70,8 @@ Estimates are engineering hours including tests. *Actual* is filled in when a ta
 | P5-01 | Golden eval cases (60+) | ✅ | 4 | — | 2026-11-30 | 2026-11-30 |  |
 | P5-02 | Eval runner, metrics, LLM judge, report | ✅ | 5 | — | 2026-11-30 | 2026-11-30 | judge (Haiku) wired, runs only on real backend |
 | P5-03 | Run eval on real Claude (when key attached) | ⛔ | 2 | — | 2026-11-30 | — | needs real key: set LLM_BASE_URL=https://api.anthropic.com + LLM_API_KEY in .env, then: uv run python -m eval.runner --judge |
-| P5-04 | Google Gemini provider (free API key) behind LLM client | ⬜ | 3 | — | — | — | LLM_PROVIDER=anthropic\|gemini; GEMINI_API_KEY in .env (aistudio.google.com free tier); map tool-use ↔ Gemini function calling (OpenAI-compat endpoint or google-genai SDK); default model gemini-2.5-flash; unit tests with mocked responses; .env.example + README |
-| P5-05 | Run eval on Gemini free tier | ⬜ | 1.5 | — | — | — | uv run python -m eval.runner with LLM_PROVIDER=gemini; throttle for free-tier RPM limits; judge on Gemini too; save report vs mock baseline |
+| P5-04 | Google Gemini provider (free API key) behind LLM client | ✅ | 3 | — | 2026-12-04 | 2026-12-04 | OpenAI-compat endpoint; fake replies only, no real Gemini call; default gemini-3.8-flash (2.5-flash is deprecated) |
+| P5-05 | [BACKLOG] Run eval on Gemini free tier | ⬜ | 1.5 | — | — | — | user will test later with own key; check that extra_content carries the thought signature and tool schemas are accepted; uv run python -m eval.runner with LLM_PROVIDER=gemini; throttle for free-tier RPM limits; judge on Gemini too; save report vs mock baseline |
 | P6-01 | Streamlit UI: chat, role switch, tool-call panel, approvals | ✅ | 4 | — | 2026-11-30 | 2026-11-30 | UI tests skip when no api container is up |
 | P6-02 | Observability: JSON logs, optional Langfuse | ✅ | 2 | — | 2026-11-30 | 2026-11-30 | Langfuse skipped (optional): JSON logs + audit-backed traces cover the demo |
 | P6-03 | README, demo script, interview talking points | ✅ | 2 | — | 2026-11-30 | 2026-11-30 |  |
@@ -82,6 +82,9 @@ Newest first. One line per status change or backlog amendment.
 
 | Date | Task | Change | Note |
 |---|---|---|---|
+| 2026-12-04 | docs | added | docs/EVAL.md: when and how to re-test answer quality |
+| 2026-12-04 | P5-05 | backlog | user will run the real Gemini test later |
+| 2026-12-04 | P5-04 | ⬜ → ✅ | Gemini adapter, tested with fake replies |
 | 2026-12-01 | P5-04, P5-05 | → ⬜ | added: Gemini free API key for real-LLM testing |
 | 2026-11-30 | P6-03 | ⬜ → ✅ | README + demo + talking points |
 | 2026-11-30 | P6-01 | ⬜ → ✅ | Streamlit UI + containers |
@@ -388,6 +391,27 @@ Newest first. One line per status change or backlog amendment.
 - **Test cases:** report
 - **Estimate:** 2 h
 - **Status:** ⛔
+- **Evidence:** UNVERIFIED — not run
+
+---
+
+### P5-04 — Google Gemini provider
+- **Objective:** Use Gemini behind the existing LLM interface.
+- **Dependencies:** P2-01, P2-02
+- **Files/Components:** app/agent/gemini_client.py, make_llm in app/agent/llm_client.py
+- **Acceptance criteria:** Provider switch by env; tool loop works with fake Gemini replies.
+- **Test cases:** tests/test_gemini_client.py
+- **Estimate:** 3 h
+- **Status:** ✅
+- **Evidence:** First full run: 155 passed. Re-run: 154 passed, 1 UI test failed because repeated runs used up the orders under 5M VND that finance may approve (shared DB, not the adapter). No real Gemini call was made (see P5-05).
+
+### P5-05 — [BACKLOG] Run eval on Gemini free tier
+- **Objective:** Check the adapter against real Gemini, then compare with the mock report.
+- **Dependencies:** P5-04, the user's Gemini key
+- **Implementation details:** Confirm the thought-signature field (`extra_content`), tool schema support, and free-tier rate limits (add throttling if needed). Run `uv run python -m eval.runner --judge`.
+- **Acceptance criteria:** Report committed.
+- **Estimate:** 1.5 h
+- **Status:** ⬜
 - **Evidence:** UNVERIFIED — not run
 
 ---

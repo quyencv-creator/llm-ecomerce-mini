@@ -11,7 +11,7 @@ import json
 import os
 import re
 
-from app.agent.llm_client import LLMClient
+from app.agent.llm_client import make_llm
 
 JUDGE_PROMPT = """Bạn là người chấm điểm độc lập. Cho CÁC ĐOẠN CHÍNH SÁCH đã truy xuất và CÂU TRẢ LỜI của trợ lý.
 Câu trả lời là "faithful" nếu MỌI khẳng định về chính sách trong đó đều được các đoạn hỗ trợ trực tiếp
@@ -26,7 +26,9 @@ def judge_faithfulness(question: str, body: dict) -> dict | None:
         return None
     ctx = "\n\n".join(f"{c['citation']}\n{c['content']}" for c in chunks)
     user = f"CÂU HỎI: {question}\n\nCÁC ĐOẠN CHÍNH SÁCH:\n{ctx}\n\nCÂU TRẢ LỜI:\n{body['answer']}"
-    client = LLMClient(model=os.getenv("JUDGE_MODEL", "claude-haiku-5-5"))
+    gemini = (os.getenv("LLM_PROVIDER") or "").lower() == "gemini"
+    # Gemini: no JUDGE_MODEL means the same model as the agent
+    client = make_llm(model=os.getenv("JUDGE_MODEL") or (None if gemini else "claude-haiku-5-5"))
     msg = asyncio.run(client.create(system=JUDGE_PROMPT, messages=[{"role": "user", "content": user}], tools=[],
                                     max_tokens=400))
     text = "".join(b.text for b in msg.content if b.type == "text")
